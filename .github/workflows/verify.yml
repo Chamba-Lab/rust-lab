@@ -1,0 +1,37 @@
+# Runs the StudyForge verifier on every lab (solution green, starter red for the
+# right reason) with the Rust release pinned in rust-toolchain.toml. cargo test
+# writes no JUnit report on stable Rust, so every starter is also compiled on its
+# own: a starter that does not build would otherwise look "red".
+name: verify
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Install the pinned Rust (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - run: cargo --version
+      - name: Every starter compiles
+        run: |
+          status=0
+          for dir in $(git ls-files 'labs/**/starter/Cargo.toml' | xargs -r -n1 dirname); do
+            echo "::group::$dir"
+            (cd "$dir" && cargo test --quiet --no-run) || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+      - run: python tools/verify.py

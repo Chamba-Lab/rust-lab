@@ -1,0 +1,6 @@
+# Every lab is verified on this exact Rust release. rustup installs it on the
+# first cargo command run inside the repository. Upgrade every lab together.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

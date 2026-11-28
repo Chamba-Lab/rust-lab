@@ -1,0 +1,27 @@
+# StudyForge configuration. Read by the workflows and by tools/verify.py.
+# Reference: https://github.com/Chamba-Lab/studyforge/blob/master/skills/studyforge/references/layout.md
+studyforge = "1.8.0"
+
+[path]
+title = "Rust desde cero: de los fundamentos a un servicio real"
+goal = "Escribir, probar y mantener programas en Rust con seguridad de memoria y concurrencia, hasta un primer servicio web, al nivel que pide un primer trabajo"
+
+[language]
+content = "es"   # guides, concepts, READMEs. Code, folders and commits: always English.
+
+[learner]
+os = "windows"
+shells = ["powershell", "bash"]   # order in which guides show commands
+containers = "none"
+
+[dependencies]
+strategy = "independent"   # every lab variant is its own Cargo package (docs/decisions.md)
+
+# Every lab variant (starter/, solution/, demo/, reference/) is a Cargo package.
+# cargo test writes no JUnit report on stable Rust, so the verifier sees only the
+# exit code; CI also checks that every starter compiles (see .github/workflows).
+[[stack]]
+id = "cargo"
+detect = "Cargo.toml"
+command = "cargo test --quiet --no-fail-fast"
+timeout = 600

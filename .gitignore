@@ -1,0 +1,10 @@
+# Cargo build output (every lab variant has its own)
+target/
+**/*.rs.bk
+
+.idea/
+.vscode/
+.env
+
+# Agent worktrees and local settings
+.claude/
