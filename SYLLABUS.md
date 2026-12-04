@@ -15,7 +15,7 @@
 |---|---|---|
 | 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | 🟨 `built` |
 | 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | 🟨 `built` |
-| 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` (3.1 🟨 `built`) |
+| 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` (3.1 y 3.2 🟨 `built`) |
 | 4 · Errores, colecciones e iteradores | Manejar fallos sin detener el programa y procesar colecciones de datos | ⬜ `pending` |
 | 5 · Traits y genéricos | Escribir código reutilizable sin perder la seguridad de los tipos | ⬜ `pending` |
 | 6 · Un programa de verdad | Armar una herramienta de línea de comandos con dependencias, pruebas y buenas prácticas | ⬜ `pending` |
@@ -53,7 +53,7 @@ Representar un dominio con tus propios tipos y tratar cada caso.
 | ID | Tema | Tipo de tema | Tipo de lab | Podrás… | Estado |
 |---|---|---|---|---|---|
 | 3.1 | [Structs](labs/03-modeling-with-types/01-structs/README.md) | 🎯 `core` | 🧩 `challenge` | Agrupar datos relacionados en un tipo propio con nombre | 🟨 `built` |
-| 3.2 | Métodos | 🎯 `core` | 🧩 `challenge` | Darle comportamiento a tus tipos y elegir cómo recibe cada método a su dueño | ⬜ `pending` |
+| 3.2 | [Métodos](labs/03-modeling-with-types/02-methods/README.md) | 🎯 `core` | 🧩 `challenge` | Darle comportamiento a tus tipos y elegir cómo recibe cada método a su dueño | 🟨 `built` |
 | 3.3 | Enums | 🎯 `core` | 🧩 `challenge` | Representar un valor que puede ser una de varias formas, cada una con sus datos | ⬜ `pending` |
 | 3.4 | `match` y patrones | 🎯 `core` | 🧩 `challenge` | Tratar cada caso posible sin olvidarte de ninguno | ⬜ `pending` |
 | 3.5 | Valores que pueden faltar | 🎯 `core` | 🧩 `challenge` | Representar la ausencia de un valor sin `null` y operar con números sin desbordes | ⬜ `pending` |
@@ -174,5 +174,6 @@ Hacer varias cosas a la vez sin carreras de datos, hasta un servicio web.
 - **El 2.P presentó, solo en su `BRIEF.md`, `split_whitespace()`, `lines()` y los escapes `\n`, `\t` y `\r`.** El bloque 3 puede usarlos en ejemplos; un lab que los necesite en una tarea los presenta en Conceptos.
 - **Los labs del bloque 3 viven en `labs/03-modeling-with-types/`.**
 - **El 3.1 enseñó `struct`, instancias, la forma corta, `..otra` y el *partial move*, *structs* de tupla, `#[derive(Debug, PartialEq)]`, `{:?}` y `{:#?}`, campos `pub` (sin explicar la visibilidad: 3.6) y `div_ceil`.** Todavía no hay `impl`: el 3.2 puede abrir convirtiendo `shipping_price(&parcel)` en `parcel.shipping_price()`. El 💼 anunció el *newtype* para el 3.P.
+- **El 3.2 enseñó `impl`, métodos con `&self`, `&mut self` y `self`, funciones asociadas, `Self`, `Self::f(…)`, campos privados (sin módulos: «lo que no es `pub` solo se usa dentro del archivo») y `const` en una biblioteca.** El starter usa `#![allow(unused_variables, dead_code)]`: con campos privados y una función privada sin usar, `dead_code` también avisa. Clippy pide `Default` para un `new()` sin parámetros; los labs dan a `new` al menos un parámetro hasta el bloque 5.
 - **Los labs del bloque 2 viven en `labs/02-ownership-and-borrowing/`.**
 - **El 1.5 dejó `cargo clippy` con un aviso (`needless_range_loop`)** en su solución, a propósito: el índice es el tema, y su 💼 lo explica. Los iteradores del 4.5 lo resuelven.
