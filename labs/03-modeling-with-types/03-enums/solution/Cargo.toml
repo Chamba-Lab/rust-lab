@@ -1,0 +1,13 @@
+[package]
+name = "rust-lab-3-3-solution"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# The library is called "enums" in starter/ and solution/, so the same
+# tests in tests/tasks.rs work in both.
+[lib]
+name = "enums"
+path = "src/lib.rs"
+
+[dependencies]
