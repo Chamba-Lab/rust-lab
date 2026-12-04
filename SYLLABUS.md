@@ -15,7 +15,7 @@
 |---|---|---|
 | 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | 🟨 `built` |
 | 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | 🟨 `built` |
-| 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` |
+| 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` (3.1 🟨 `built`) |
 | 4 · Errores, colecciones e iteradores | Manejar fallos sin detener el programa y procesar colecciones de datos | ⬜ `pending` |
 | 5 · Traits y genéricos | Escribir código reutilizable sin perder la seguridad de los tipos | ⬜ `pending` |
 | 6 · Un programa de verdad | Armar una herramienta de línea de comandos con dependencias, pruebas y buenas prácticas | ⬜ `pending` |
@@ -52,7 +52,7 @@ Representar un dominio con tus propios tipos y tratar cada caso.
 
 | ID | Tema | Tipo de tema | Tipo de lab | Podrás… | Estado |
 |---|---|---|---|---|---|
-| 3.1 | Structs | 🎯 `core` | 🧩 `challenge` | Agrupar datos relacionados en un tipo propio con nombre | ⬜ `pending` |
+| 3.1 | [Structs](labs/03-modeling-with-types/01-structs/README.md) | 🎯 `core` | 🧩 `challenge` | Agrupar datos relacionados en un tipo propio con nombre | 🟨 `built` |
 | 3.2 | Métodos | 🎯 `core` | 🧩 `challenge` | Darle comportamiento a tus tipos y elegir cómo recibe cada método a su dueño | ⬜ `pending` |
 | 3.3 | Enums | 🎯 `core` | 🧩 `challenge` | Representar un valor que puede ser una de varias formas, cada una con sus datos | ⬜ `pending` |
 | 3.4 | `match` y patrones | 🎯 `core` | 🧩 `challenge` | Tratar cada caso posible sin olvidarte de ninguno | ⬜ `pending` |
@@ -172,6 +172,7 @@ Hacer varias cosas a la vez sin carreras de datos, hasta un servicio web.
 - **El 2.4 enseñó `&mut T`, `*r = …`, `for x in &mut arreglo`, la regla «muchos `&` o un solo `&mut`» (`E0499`, `E0502`, `E0596`) y que un préstamo dura hasta su último uso.** También pasó un `&String` a `push_str` sin explicar la conversión: el 2.5, dueño de `&str`, puede cerrar ese cabo y quitar los avisos `ptr_arg` que dejaron el 2.3 y el 2.4. Ningún lab mostró todavía tildes en un `.len()`: los títulos del 2.3 se escribieron sin tildes a propósito.
 - **El 2.5 enseñó `&[T]`, `&str` (y que `&String` se convierte solo), `.to_string()`, `.chars()`, `push`, `as_bytes()`, `b' '` y por qué `.len()` cuenta bytes.** Desde aquí las firmas usan `&str` y `&[T]`, no `&String` ni `&[T; N]`. El 2.P puede recibir listas de cualquier largo: es la deuda que el `REVIEW.md` del 1.P dejó anotada. Sigue sin haber `Vec` (4.3), `Option` (3.5) ni iteradores encadenados (4.5): `for` sobre `.chars()` o sobre una porción es lo permitido.
 - **El 2.P presentó, solo en su `BRIEF.md`, `split_whitespace()`, `lines()` y los escapes `\n`, `\t` y `\r`.** El bloque 3 puede usarlos en ejemplos; un lab que los necesite en una tarea los presenta en Conceptos.
-- **Bloque 3** vive en `labs/03-modeling-with-types/` (nombre propuesto). Su 3.1 puede abrir con la tupla de cuatro valores que el 1.P evitó y con «la tupla no tiene nombres» del 1.5: un `struct` les pone nombre. El 3.5 cierra la deuda del 21 del 1.P (`Option`).
+- **Los labs del bloque 3 viven en `labs/03-modeling-with-types/`.**
+- **El 3.1 enseñó `struct`, instancias, la forma corta, `..otra` y el *partial move*, *structs* de tupla, `#[derive(Debug, PartialEq)]`, `{:?}` y `{:#?}`, campos `pub` (sin explicar la visibilidad: 3.6) y `div_ceil`.** Todavía no hay `impl`: el 3.2 puede abrir convirtiendo `shipping_price(&parcel)` en `parcel.shipping_price()`. El 💼 anunció el *newtype* para el 3.P.
 - **Los labs del bloque 2 viven en `labs/02-ownership-and-borrowing/`.**
 - **El 1.5 dejó `cargo clippy` con un aviso (`needless_range_loop`)** en su solución, a propósito: el índice es el tema, y su 💼 lo explica. Los iteradores del 4.5 lo resuelven.
