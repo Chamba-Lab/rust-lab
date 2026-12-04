@@ -134,7 +134,7 @@ Un envío cuesta 800 céntimos, más 250 por cada kilo **empezado**: 1000 g es u
 **Validado por:** `task2_price_of_a_parcel`
 
 ### Tarea 3 · El peso que se cobra
-Una caja grande y liviana ocupa espacio en el camión, así que la empresa cobra el mayor entre el peso real y el **peso volumétrico**: un gramo por cada 5 cm³ de la caja. Una caja de 40 × 30 × 20 cm pesa, para la empresa, 24000 / 5 = 4800 g, aunque lleve 1500.
+Una caja grande y liviana ocupa espacio en el camión, así que la empresa cobra el mayor entre el peso real y el **peso volumétrico**: un gramo por cada 5 cm³ completos de la caja, es decir, el volumen entre 5 con división entera. Una caja de 40 × 30 × 20 cm pesa, para la empresa, 24000 / 5 = 4800 g, aunque lleve 1500.
 
 - [ ] Escribe el cuerpo leyendo las medidas de `size` por posición.
 - [ ] Corre `cargo test task3`.

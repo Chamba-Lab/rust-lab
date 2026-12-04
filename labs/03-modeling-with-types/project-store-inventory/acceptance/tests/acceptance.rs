@@ -116,6 +116,15 @@ fn numbers_too_large_are_rejected() {
     assert!(rice.apply(&purchase(2_500_000_000, 0)));
     assert!(!rice.apply(&purchase(2_500_000_000, 0)));
     assert_eq!(rice.units(), 2_500_000_000);
+    // Selling them at 2 would bring in 5 000 000 000, which does not fit.
+    assert!(!rice.apply(&sale(2_500_000_000, 2)));
+    assert_eq!(snapshot(&rice), (2_500_000_000, Cents(0), Cents(0), None));
+
+    // Each purchase fits, but the total spent does not.
+    let mut gold = Stock::new("Oro", 1);
+    assert!(gold.apply(&purchase(1, 3_000_000_000)));
+    assert!(!gold.apply(&purchase(1, 2_000_000_000)));
+    assert_eq!(snapshot(&gold), (1, Cents(3_000_000_000), Cents(0), None));
 }
 
 // Criterion 4: the status of the shelf.

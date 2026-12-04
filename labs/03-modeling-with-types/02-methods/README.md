@@ -122,11 +122,9 @@ La línea `#![allow(unused_variables, dead_code)]` apaga los avisos de lo que to
 ### Tarea 4 · Cerrar el día
 `close` recibe `self`: devuelve lo recaudado y la playa queda consumida.
 
-🔮 **Predict first:** al final de `task4_close_the_day`, después de `lot.close()`, ¿qué pasa si alguien escribe `lot.park();`? Elige: devuelve `true` · devuelve `false` · no compila.
-
 - [ ] Escribe el cuerpo y corre `cargo test task4`.
-- [ ] Copia la prueba en un archivo tuyo, `tests/mine.rs`, con `use methods::ParkingLot;` arriba, agrega `lot.park();` al final y corre `cargo test --test mine`.
-- [ ] Compara con tu predicción y borra `tests/mine.rs`.
+- [ ] Comprueba la tabla de Conceptos: copia la prueba en un archivo tuyo, `tests/mine.rs`, con `use methods::ParkingLot;` arriba, agrega `lot.park();` al final y corre `cargo test --test mine`. Lee qué método señala el compilador como culpable.
+- [ ] Borra `tests/mine.rs`.
 
 **Validado por:** `task4_close_the_day`
 
@@ -224,7 +222,7 @@ pub fn park(&mut self) -> bool {
 
 Sin la revisión de sitios libres, el tercer auto entra y la prueba falla con su mensaje: `con la playa llena, park devuelve false`.
 
-**Tarea 3.** Sin la revisión de playa vacía, `self.occupied -= 1` con `occupied` en 0 detiene el programa con `attempt to subtract with overflow`: un `u32` no baja de 0. Con `self.fee(minutes)`, no compila: `E0599`, `this is an associated function, not a method`, y el compilador sugiere `Self::fee`.
+**Tarea 3.** Sin la revisión de playa vacía, `self.occupied -= 1` con `occupied` en 0 detiene el programa con `attempt to subtract with overflow`: un `u32` no baja de 0. Con `self.fee(minutes)`, no compila: `E0599`, `this is an associated function, not a method`, y el compilador sugiere `ParkingLot::fee(minutes)`, que dentro de `impl` es lo mismo que `Self::fee(minutes)`.
 
 ```rust
 pub fn leave(&mut self, minutes: u32) -> u32 {

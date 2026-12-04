@@ -42,7 +42,7 @@ let paid = Payment::Card { last_digits: 4821 };
 Un `Payment` es efectivo, **o** tarjeta con sus dígitos, **o** transferencia con su banco: nunca dos a la vez, y una tarjeta no puede quedarse sin dígitos. Si conoces TypeScript, se parece a una unión con un campo `kind`, pero aquí el compilador es quien lo vigila.
 
 ### `match`: qué variante es
-Un `enum` no tiene campos que leer con un punto: primero hay que saber qué variante es. Para eso está `match`, que compara un valor con una lista de **patrones** y corre la rama del primero que coincide. Un patrón con nombres **extrae** los datos de la variante:
+Para saber qué variante es un valor está `match`, que compara un valor con una lista de **patrones** y corre la rama del primero que coincide. Un patrón con nombres **extrae** los datos de la variante:
 
 ```rust
 pub fn describe(payment: &Payment) -> String {
@@ -120,7 +120,7 @@ Un pedido terminó si fue entregado o cancelado.
 
 - [ ] Compara lo que muestra con tu predicción, y borra la función.
 - [ ] Escribe el cuerpo de `is_finished` con una rama por variante. En las que tienen datos, escribe primero los nombres de sus campos, como `OrderStatus::Preparing { minutes_left } => false`.
-- [ ] Corre `cargo test task2`, lee los avisos y cambia esos patrones por `{ .. }`.
+- [ ] Corre `cargo test task2`: pasa. Ahora borra la línea `#![allow(unused_variables)]` y corre `cargo build`. Entre los avisos de las funciones que siguen en `todo!()`, lee los de `is_finished` y cambia esos patrones por `{ .. }`. Después vuelve a poner la línea, hasta terminar.
 
 **Validado por:** `task2_finished_orders`
 

@@ -65,8 +65,10 @@ pub fn shipping(weight: u32, express: bool) -> u32 {
 
 Las ramas se prueban **en orden**, y gana la primera que coincide. Un nombre como `w` en un patrón coincide con cualquier valor y lo guarda.
 
+Cuando el `match` es sobre una referencia, como un `&Ticket`, los nombres del patrón también son referencias: en `Ticket::Outage { minutes }`, `minutes` es un `&u32`. Para compararlo en una guarda, se sigue con `*`, como en el 2.3: `*minutes >= 60`.
+
 ### Exhaustividad
-Un `match` tiene que cubrir todos los valores posibles; si no, `E0004` dice cuál falta. Para el compilador, una rama con guarda puede no cumplirse, así que **no cuenta** para cubrir un caso: siempre hace falta otra rama sin guarda. `_` cubre todo lo que quede, también las variantes que se agreguen mañana, y por eso hay que usarlo con cuidado (tarea 2).
+Un `match` tiene que cubrir todos los valores posibles; si no, `E0004` dice cuál falta. `_` cubre todo lo que quede, también las variantes que se agreguen mañana, y por eso hay que usarlo con cuidado (tarea 2).
 
 ### `if let` y `matches!`
 Cuando solo te importa una variante, `if let` evita escribir un `match` con un `_ => {}`:

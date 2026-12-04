@@ -67,7 +67,7 @@ let Some(n) = first_even(numbers) else {
 let n = first_even(numbers)?;
 ```
 
-Y dos atajos con valor: `.unwrap_or(0)` da el valor o un valor por defecto, y `.unwrap()` da el valor o **detiene el programa** si no hay (tarea 3).
+Y dos atajos con valor: `.unwrap_or(0)` da el valor o un valor por defecto, y `.unwrap()` da el valor; qué hace cuando no hay, lo descubres en la tarea 3.
 
 ### Cuentas que pueden fallar: `checked_*`
 Desde el 1.2 sabes que un `u32` que se pasa de su rango detiene el programa en `dev`. Los enteros tienen versiones de cada operación que devuelven un `Option` en vez de detenerse: `checked_add`, `checked_sub`, `checked_mul` y `checked_div` (que da `None` al dividir entre 0).
