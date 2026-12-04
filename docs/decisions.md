@@ -17,6 +17,7 @@ Solo las vigentes que alguien podría deshacer sin saber por qué. Si una cambia
 
 ## Contenido de los labs
 - **Las firmas vienen dadas hasta el 1.3**, dueño de las funciones; el 1.2 solo da la regla "la última línea sin `;` es lo que se devuelve", con un ejemplo.
+- **En el 1.3 el aprendiz escribe una función entera, `tax`, privada y sin prueba propia**: `tests/tasks.rs` no puede llamar a una función que el starter no tiene sin que el starter deje de compilar. Las pruebas la revisan a través de `total_with_tax` y `cash_total`, que la usan.
 - **El 1.1 usa una criba de Eratóstenes** para mostrar `dev` contra `release`: con división por tentativa la diferencia medida fue de solo un 15 %, con la criba unas 10 veces. No la cambies por otro cálculo sin medir.
 - **Los Conceptos del 1.2 no dicen** que la división entera descarta el resto, que un `u8` desborda con `panic` en `dev` ni que `as` corta los decimales: son las tres predicciones, y ✔️ las explica.
 - **El 1.2 cita el desborde en `release` (160 en vez de 4000)** para que el aprendiz vea que el modo de compilación cambia el resultado; las operaciones `checked_*` son del 3.5, cuando ya existe `Option`.

@@ -13,7 +13,7 @@
 ## El camino de un vistazo
 | Bloque | Al terminar podrás… | Estado |
 |---|---|---|
-| 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | ⬜ `pending` (1.1 y 1.2 🟨 `built`) |
+| 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | ⬜ `pending` (1.1 a 1.3 🟨 `built`) |
 | 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | ⬜ `pending` |
 | 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` |
 | 4 · Errores, colecciones e iteradores | Manejar fallos sin detener el programa y procesar colecciones de datos | ⬜ `pending` |
@@ -30,7 +30,7 @@ Escribir y probar programas pequeños en Rust.
 |---|---|---|---|---|---|
 | 1.1 | [Qué es Rust y tu primer proyecto](labs/01-first-steps/01-what-is-rust/README.md) | 🎯 `core` | 🔭 `exploration` | Explicar qué problema resuelve Rust, crear y correr un proyecto y leer un error del compilador | 🟨 `built` |
 | 1.2 | [Variables y tipos](labs/01-first-steps/02-variables-and-types/README.md) | 🎯 `core` | 🧩 `challenge` | Declarar variables, decidir cuándo cambian y elegir el tipo de cada número; correr las pruebas del curso | 🟨 `built` |
-| 1.3 | Funciones y expresiones | 🎯 `core` | 🧩 `challenge` | Escribir funciones que devuelven valores y entender por qué un punto y coma cambia el resultado | ⬜ `pending` |
+| 1.3 | [Funciones y expresiones](labs/01-first-steps/03-functions-and-expressions/README.md) | 🎯 `core` | 🧩 `challenge` | Escribir funciones que devuelven valores y entender por qué un punto y coma cambia el resultado | 🟨 `built` |
 | 1.4 | Control de flujo | 🎯 `core` | 🧩 `challenge` | Tomar decisiones y repetir pasos sobre rangos de números | ⬜ `pending` |
 | 1.5 | Tuplas y arreglos | 🎯 `core` | 🧩 `challenge` | Agrupar varios valores y recorrerlos sin salirte de sus límites | ⬜ `pending` |
 | 1.P | Proyecto: calculadora de notas | 🎯 `core` | 🏗️ `project` | Calcular desde cero promedios, notas finales y estadísticas de un curso, con todo lo del bloque 1 | ⬜ `pending` |
@@ -164,6 +164,7 @@ Hacer varias cosas a la vez sin carreras de datos, hasta un servicio web.
 
 ## Notas para los siguientes labs
 - **Copia la forma del 1.2**: `Cargo.toml` con `[lib] name` igual en `starter/` y `solution/` (el paquete cambia de nombre por variante), `tests/tasks.rs` idéntico en las dos variantes, `#![allow(unused_variables)]` solo en el starter, con su comentario, y `#[track_caller]` en los helpers de aserción para que el fallo apunte a la línea de la prueba.
-- **1.3** es dueño de las funciones: desde aquí las firmas ya no se explican en Escenario. Trampa planificada: un `;` al final de la última línea da `error[E0308]: mismatched types` con `()`. Verifica el texto exacto antes de citarlo.
+- **Desde el 1.4 las firmas ya no se explican en Escenario**: el 1.3 enseñó `fn`, `->`, `pub`, el tipo unidad `()` y que un bloque vale su última expresión. El 1.4 puede apoyarse en eso para `if` como expresión.
+- **El dinero va en céntimos con enteros** desde el 1.3 (`u32`), como recomienda el 💼 del 1.2. Los labs siguientes mantienen la convención cuando hablan de soles.
 - **1.4** enseña rangos: `0..5` no incluye el 5. El 1.2 no usó bucles; la tarea 3 del 1.2 repite tres líneas a propósito, y el 1.4 puede volver a ella con `for`.
 - **1.5** dueño del `panic` por índice fuera de rango (`index out of bounds`).
