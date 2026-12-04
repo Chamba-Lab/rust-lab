@@ -126,9 +126,9 @@ cargo run
 
 ```text
 error[E0308]: mismatched types
-  --> src\main.rs:18:28
+  --> src\main.rs:17:28
    |
-18 |         let message: u32 = "no hay primos";
+17 |         let message: u32 = "no hay primos";
    |                      ---   ^^^^^^^^^^^^^^^ expected `u32`, found `&str`
    |                      |
    |                      expected due to this
@@ -141,7 +141,7 @@ No se imprime nada del programa. El compilador revisa **todo** el código antes 
 
 Cómo leer el error:
 - `error[E0308]: mismatched types` dice qué pasó: tipos que no coinciden. El código `E0308` sirve para buscarlo en el índice de errores o con `rustc --explain E0308`.
-- `--> src\main.rs:18:28` dice dónde: archivo, línea 18, columna 28. En Bash la ruta sale con `/`.
+- `--> src\main.rs:17:28` dice dónde: archivo, línea 17, columna 28. En Bash la ruta sale con `/`.
 - Las marcas `^^^` y `---` señalan lo que encontró (`&str`, un texto) y lo que esperaba por tu declaración (`u32`).
 </details>
 
@@ -184,15 +184,15 @@ PowerShell:
 .\target\release\rust-lab-1-1-demo.exe
 ```
 
-Bash (en Linux y macOS el archivo no lleva `.exe`):
+Bash (en Linux y macOS el archivo no lleva `.exe`; en Git Bash funciona con o sin él):
 
 ```bash
-./target/release/rust-lab-1-1-demo.exe
+./target/release/rust-lab-1-1-demo
 ```
 
 <details><summary>👀 Qué deberías ver</summary>
 
-La misma salida, sin las líneas de Cargo. Ese archivo puede copiarse a otra computadora con el mismo sistema operativo y corre sin Rust instalado. Con `ls -l target/debug target/release` compara los tamaños (columna `Length` en PowerShell, quinta columna en Bash). En la máquina de verificación, el ejecutable de `dev` pesaba unos 5 MB y el de `release` unos 1,2 MB.
+La misma salida, sin las líneas de Cargo. Ese archivo puede copiarse a otra computadora con el mismo sistema operativo y corre sin Rust instalado. Compara los tamaños con `ls target\debug\*.exe, target\release\*.exe` en PowerShell (columna `Length`) o con `ls -l target/debug target/release` en Bash (quinta columna). En la máquina de verificación, el ejecutable de `dev` pesaba unos 5 MB y el de `release` unos 1,2 MB.
 </details>
 
 ### Experimento 4 · Tu propio proyecto
@@ -250,7 +250,7 @@ Cambia el texto de `println!`, guarda y vuelve a correr `cargo run`. Esta vez Ca
 ## 💼 En proyectos reales
 - `cargo check` revisa el código sin producir el ejecutable, y es más rápido que `cargo build`. Los equipos lo corren seguido mientras escriben; el editor (VS Code con rust-analyzer) hace lo mismo en cada guardado.
 - Nadie mide rendimiento en modo `dev`. Los pipelines de CI (*continuous integration*: pruebas automáticas en cada cambio) compilan con `--release` lo que se va a desplegar.
-- `Cargo.lock` se sube al repositorio en los programas, para que todos compilen con las mismas versiones. En las bibliotecas suele quedar fuera.
+- `Cargo.lock` se sube al repositorio en los programas, para que todos compilen con las mismas versiones. Hoy Cargo recomienda subirlo también en las bibliotecas; antes se dejaba fuera, y verás repositorios de los dos tipos.
 
 ## 🧹 Limpieza
 Borra lo que compilaste en `demo/` y el paquete de práctica.

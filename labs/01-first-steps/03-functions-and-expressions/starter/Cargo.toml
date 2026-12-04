@@ -1,0 +1,13 @@
+[package]
+name = "rust-lab-1-3-starter"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# The library is called "functions" in starter/ and solution/, so the same
+# tests in tests/tasks.rs work in both.
+[lib]
+name = "functions"
+path = "src/lib.rs"
+
+[dependencies]

@@ -1,0 +1,11 @@
+[package]
+name = "rust-lab-1-p-acceptance"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# The implementation under test. By default it is your package, my-grades/,
+# next to this folder (BRIEF.md says how to create it). To test another
+# implementation, change this path; its package must be called "grades".
+[dev-dependencies]
+grades = { path = "../my-grades" }
