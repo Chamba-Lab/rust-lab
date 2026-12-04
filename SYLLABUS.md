@@ -13,7 +13,7 @@
 ## El camino de un vistazo
 | Bloque | Al terminar podrás… | Estado |
 |---|---|---|
-| 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | ⬜ `pending` (1.1 a 1.4 🟨 `built`) |
+| 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | ⬜ `pending` (1.1 a 1.5 🟨 `built`) |
 | 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | ⬜ `pending` |
 | 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` |
 | 4 · Errores, colecciones e iteradores | Manejar fallos sin detener el programa y procesar colecciones de datos | ⬜ `pending` |
@@ -32,7 +32,7 @@ Escribir y probar programas pequeños en Rust.
 | 1.2 | [Variables y tipos](labs/01-first-steps/02-variables-and-types/README.md) | 🎯 `core` | 🧩 `challenge` | Declarar variables, decidir cuándo cambian y elegir el tipo de cada número; correr las pruebas del curso | 🟨 `built` |
 | 1.3 | [Funciones y expresiones](labs/01-first-steps/03-functions-and-expressions/README.md) | 🎯 `core` | 🧩 `challenge` | Escribir funciones que devuelven valores y entender por qué un punto y coma cambia el resultado | 🟨 `built` |
 | 1.4 | [Control de flujo](labs/01-first-steps/04-control-flow/README.md) | 🎯 `core` | 🧩 `challenge` | Tomar decisiones y repetir pasos sobre rangos de números | 🟨 `built` |
-| 1.5 | Tuplas y arreglos | 🎯 `core` | 🧩 `challenge` | Agrupar varios valores y recorrerlos sin salirte de sus límites | ⬜ `pending` |
+| 1.5 | [Tuplas y arreglos](labs/01-first-steps/05-tuples-and-arrays/README.md) | 🎯 `core` | 🧩 `challenge` | Agrupar varios valores y recorrerlos sin salirte de sus límites | 🟨 `built` |
 | 1.P | Proyecto: calculadora de notas | 🎯 `core` | 🏗️ `project` | Calcular desde cero promedios, notas finales y estadísticas de un curso, con todo lo del bloque 1 | ⬜ `pending` |
 
 ## Bloque 2 · Ownership y préstamos
@@ -167,4 +167,5 @@ Hacer varias cosas a la vez sin carreras de datos, hasta un servicio web.
 - **Las firmas ya no se explican en Escenario**: el 1.3 enseñó `fn`, `->`, `pub`, el tipo unidad `()` y que un bloque vale su última expresión.
 - **El 1.4 enseñó `+=` y los demás operadores compuestos**, los operadores de comparación y lógicos, y que una condición tiene que ser un `bool`. Los labs siguientes los usan sin presentarlos.
 - **El dinero va en céntimos con enteros** desde el 1.3 (`u32`), como recomienda el 💼 del 1.2. Los labs siguientes mantienen la convención cuando hablan de soles.
-- **1.5** es dueño del `panic` por índice fuera de rango (`index out of bounds`) y del tipo `usize`, que el 1.4 no usó: los rangos del 1.4 fueron de `u32`.
+- **1.P solo puede usar arreglos de tamaño fijo** (`[u32; N]`): los *slices* son del 2.5 y `Vec` del 4.3. Tampoco hay `Option` (3.5) ni `String` (2.5), así que un caso imposible se representa con un valor fuera de escala y el `REVIEW.md` lo discute como deuda.
+- **El 1.5 dejó `cargo clippy` con un aviso (`needless_range_loop`)** en su solución, a propósito: el índice es el tema, y su 💼 lo explica. Los iteradores del 4.5 lo resuelven.
