@@ -111,9 +111,7 @@ La línea `#![allow(unused_variables, dead_code)]` de `lib.rs` apaga, en todos l
 - [ ] En `inventory.rs`, escribe `Product::new` y los métodos `price` y `stock`, que solo devuelven su campo.
 - [ ] Corre `cargo test task2`.
 
-🔮 **Predict first:** las pruebas son otro *crate*. ¿Puede una prueba cambiar el precio con `rice.price = 0;`? Elige: sí, si `rice` es `mut` · no compila · compila, pero el precio no cambia.
-
-- [ ] Crea `tests/mine.rs` con esta prueba y corre `cargo test --test mine`:
+- [ ] Comprueba lo que dicen los Conceptos sobre los campos privados: crea `tests/mine.rs` con esta prueba y corre `cargo test --test mine`.
 
   ```rust
   use store::Product;
@@ -125,7 +123,7 @@ La línea `#![allow(unused_variables, dead_code)]` de `lib.rs` apaga, en todos l
   }
   ```
 
-- [ ] Compara con tu predicción. Deja `tests/mine.rs`: la tarea 3 lo usa.
+- [ ] Lee el error y borra `tests/mine.rs`: mientras exista y no compile, `cargo test` no corre ninguna prueba.
 
 **Validado por:** `task2_create_a_product`
 
@@ -136,9 +134,9 @@ La línea `#![allow(unused_variables, dead_code)]` de `lib.rs` apaga, en todos l
 - [ ] Termina el cuerpo con lo del 3.5: `checked_sub` para las existencias.
 - [ ] Corre `cargo test task3`.
 
-🔮 **Predict first:** `rules` es un módulo privado y `MAX_PER_SALE` es `pub(crate)`. ¿Puede una prueba de `tests/` leer `store::rules::MAX_PER_SALE`? Elige: sí · no, porque el módulo es privado · no, porque la constante es `pub(crate)`.
+🔮 **Predict first:** `rules` es un módulo privado y `MAX_PER_SALE` es `pub(crate)`: las dos cosas cierran el paso a una prueba de `tests/`. Si una prueba lee `store::rules::MAX_PER_SALE`, ¿cuál de las dos reporta el compilador? Elige: que el módulo es privado · que la constante es `pub(crate)` · las dos.
 
-- [ ] Agrega a `tests/mine.rs` una prueba con `assert_eq!(store::rules::MAX_PER_SALE, 10);`, corre `cargo test --test mine` y compara. Después borra `tests/mine.rs`.
+- [ ] Crea de nuevo `tests/mine.rs`, con `#[test] fn peek() { assert_eq!(store::rules::MAX_PER_SALE, 10); }`, corre `cargo test --test mine` y compara. Después borra `tests/mine.rs`.
 
 **Validado por:** `task3_sell_a_product`
 
@@ -168,7 +166,7 @@ Al final, borra la línea `#![allow(unused_variables, dead_code)]` de `lib.rs` y
 ## 💼 En proyectos reales
 - Lo `pub` de una biblioteca es una promesa: cambiarlo rompe a quien la usa. Por eso se empieza privado y se abre solo lo necesario. `pub(crate)` es el punto medio para lo que comparten tus módulos pero nadie más debería tocar.
 - `pub use` en `lib.rs` es la forma normal de diseñar la entrada de una biblioteca: la documentación muestra `store::Product`, y el orden interno de las carpetas queda libre.
-- También existe la forma vieja, `src/inventory/mod.rs` en vez de `src/inventory.rs`. Funciona igual y la verás en proyectos antiguos; la edición 2018 introdujo la forma de este lab, que no llena el editor de archivos llamados `mod.rs`.
+- También existe la forma vieja, `src/inventory/mod.rs` en vez de `src/inventory.rs`. Funciona igual y la verás en proyectos antiguos. Un `src/money.rs` sin submódulos siempre funcionó; lo que agregó Rust 1.30, en 2018, es que `inventory.rs` pueda tener submódulos en una carpeta `inventory/` sin un `mod.rs`, y desde entonces se prefiere así para no llenar el editor de archivos llamados `mod.rs`.
 - Las pruebas que viven en `tests/` prueban solo la interfaz pública, como un usuario real. Para probar una función privada, Rust permite pruebas dentro del mismo archivo (`#[cfg(test)] mod tests`), que el lab 6.2 presenta.
 
 ## 🆘 Pistas

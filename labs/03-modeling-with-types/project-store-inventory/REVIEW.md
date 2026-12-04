@@ -15,12 +15,14 @@
 | `Stock` no tiene campos públicos | La única puerta para cambiar las existencias es `apply`, que revisa las reglas. Nadie puede escribir `rice.units = -3`, ni siquiera `rice.units = 0` sin pasar por una pérdida | Labs 3.2 y 3.6 |
 | Los módulos son privados y la raíz hace `pub use` | Quien usa la biblioteca escribe `stock::Stock`; el orden interno de los archivos puede cambiar sin romperlo | Lab 3.6 |
 | Calcular todo en una función que devuelve `Option` y después cambiar los campos | `purchase_result` y `sale_result` usan `?` en cada cuenta: si una falla, salen con `None` antes de tocar nada. Solo con un `Some` se cambian los campos, todos juntos | Labs 3.5 y 3.6 |
+| Los campos privados guardan el dinero como `u32`, y los métodos lo devuelven como `Cents` | `checked_add` y `checked_mul` son métodos de `u32`: guardarlo así evita un `.0` en cada cuenta. La regla del *newtype* protege a quien usa la biblioteca, y dentro de `stock.rs` la conversión ocurre solo en los métodos que leen | Labs 3.1 y 3.6 |
 | `last_sale_price: Option<u32>` | Antes de la primera venta no hay precio: `None` lo dice sin inventar un 0, que sería un precio posible | Lab 3.5 |
 | `status` con `0`, una guarda y un nombre, sin `_` | Las tres ramas cubren todos los `u32`; un nombre en la última rama la vuelve exhaustiva y le da el valor a `Available { units }` | Lab 3.4 |
 | `profit` devuelve `i64` | La resta puede ser negativa, y todo `u32` cabe en un `i64`, así que `as i64` no pierde nada | `BRIEF.md` (Lo nuevo), lab 1.2 |
 
 ## Trampas encontradas al construirla
 - **Una prueba que no veía el estado a medias.** La primera versión de `selling_more_than_the_stock_changes_nothing` rechazaba una venta al mismo precio que la venta anterior. Una implementación que guardara el precio **antes** de revisar las unidades habría pasado igual, porque el precio «nuevo» era el mismo; se notó al escribir la tabla de mutaciones, antes de correrla. El precio de la venta rechazada ahora es 999, y la mutación 2 de la tabla de abajo lo detecta.
+- **Desbordes que las pruebas no veían.** La primera versión de las pruebas solo probaba el desborde de una compra. La revisión independiente del bloque cambió la venta y el acumulado de compras a cuentas sin `checked_*`, y las 10 pruebas pasaron igual. Ahora `numbers_too_large_are_rejected` cubre los tres casos (mutaciones 8 y 9).
 - **Las cuentas que no caben.** 3 000 000 000 unidades caben en un `u32` (hasta 4 294 967 295), pero su costo a 2 céntimos no. Con `units * unit_cost`, la prueba se detiene con `attempt to multiply with overflow` en vez de rechazar la compra.
 - **Clippy y `new` sin parámetros.** El 3.2 lo avisó: `Stock::new` recibe el nombre y el nivel de reposición, así que no hace falta `Default`.
 
@@ -36,6 +38,8 @@ Cambia una sola cosa en una copia de la carpeta del proyecto, corre `cargo test`
 | 5 | `profit` como `(self.revenue - self.spent) as i64` | `profit_can_be_negative` | `attempt to subtract with overflow` |
 | 6 | En `purchase_result`, `units * unit_cost` sin `checked_mul` | `numbers_too_large_are_rejected` | `attempt to multiply with overflow` |
 | 7 | En `apply_all`, devolver en el primer rechazo | `a_day_of_movements_counts_the_rejected_ones` | `left: 1, right: 2` |
+| 8 | En `sale_result`, `self.revenue + units * unit_price` sin `checked_*` | `numbers_too_large_are_rejected` | `attempt to multiply with overflow` |
+| 9 | En `purchase_result`, `self.spent + units.checked_mul(unit_cost)?` sin `checked_add` | `numbers_too_large_are_rejected` | `attempt to add with overflow` |
 
 ## Lo que falta a propósito
 - **Muchos productos.** Una tienda tiene cientos; guardarlos y buscarlos por código necesita `Vec` y `HashMap` (bloque 4).

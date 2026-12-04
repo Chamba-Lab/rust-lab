@@ -9,7 +9,7 @@ Una tienda de abarrotes lleva sus existencias en una hoja de cálculo. Cada tant
 ## Dominio
 | Concepto | Reglas |
 |---|---|
-| Dinero | Siempre en céntimos, con el tipo `Cents`, nunca un `u32` suelto. Un número de unidades no puede pasar por dinero, ni al revés |
+| Dinero | Siempre en céntimos. En la interfaz pública, con el tipo `Cents`, nunca un `u32` suelto: un número de unidades no puede pasar por dinero, ni al revés. Por dentro, los campos privados guardan lo que prefieras |
 | Movimiento | Una compra al proveedor (unidades y costo por unidad), una venta (unidades y precio por unidad) o una pérdida (unidades rotas, vencidas o robadas). Cada uno lleva solo sus datos |
 | Movimiento imposible | Cero unidades; sacar más unidades de las que hay; o números que no caben en un `u32`. Se rechaza y **no cambia nada** |
 | Nivel de reposición | Con existencias en ese nivel o por debajo, hay que comprar más |
@@ -90,7 +90,7 @@ Las pruebas están en [`acceptance/tests/acceptance.rs`](acceptance/tests/accept
 
 ## Lo nuevo de este proyecto
 - **`i64` para la ganancia:** lo vendido menos lo comprado puede ser negativo, y un `u32` no lo admite. `i64` es un entero con signo de 64 bits (1.2), y `x as i64` convierte un `u32` sin perder nada, porque todo `u32` cabe.
-- **Un `Option` como campo:** `last_sale_price` arranca en `None` y pasa a `Some` con la primera venta. Un campo puede ser de cualquier tipo, también `Option<u32>`.
+- **Un `Option` como campo:** `last_sale_price` arranca en `None` y pasa a `Some` con la primera venta. Un campo puede ser de cualquier tipo, también un `Option`; y `last_sale_price()` devuelve un `Option<Cents>`.
 - **Crear la biblioteca:** como en el 1.P, `cargo new --lib my-stock --name stock`, con los tipos y las firmas con `todo!()` para que las pruebas compilen desde el principio.
 
 ## Fijo y libre

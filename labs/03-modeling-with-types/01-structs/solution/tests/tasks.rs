@@ -40,6 +40,11 @@ fn task3_billable_weight_of_a_box() {
     assert_eq!(billable_weight(&light, &BoxSize(30, 20, 10)), 1500);
     // 40 × 30 × 20 = 24000 cm³, so 4800 g: the box is large and light.
     assert_eq!(billable_weight(&light, &BoxSize(40, 30, 20)), 4800);
+    // 11 × 7 × 3 = 231 cm³: 46 whole groups of 5, so 46 g.
+    assert_eq!(
+        billable_weight(&parcel("Cusco", 40, false), &BoxSize(11, 7, 3)),
+        46
+    );
     // Equal weights: either one.
     assert_eq!(
         billable_weight(&parcel("Cusco", 1200, true), &BoxSize(30, 20, 10)),

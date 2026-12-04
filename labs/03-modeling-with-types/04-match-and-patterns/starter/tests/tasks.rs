@@ -40,6 +40,7 @@ fn task2_priority_of_a_ticket() {
     // Bugs: severity 4 or 5 is high if it can be reproduced, medium if not.
     assert_eq!(priority(&bug(4, true)), Priority::High);
     assert_eq!(priority(&bug(5, false)), Priority::Medium);
+    assert_eq!(priority(&bug(4, false)), Priority::Medium);
     assert_eq!(priority(&bug(3, true)), Priority::Low);
     // Everything else is low.
     assert_eq!(priority(&question("contraseña")), Priority::Low);
