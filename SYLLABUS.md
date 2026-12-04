@@ -14,7 +14,7 @@
 | Bloque | Al terminar podrás… | Estado |
 |---|---|---|
 | 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | 🟨 `built` |
-| 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | ⬜ `pending` (2.1 🟨 `built`) |
+| 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | ⬜ `pending` (2.1 y 2.2 🟨 `built`) |
 | 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` |
 | 4 · Errores, colecciones e iteradores | Manejar fallos sin detener el programa y procesar colecciones de datos | ⬜ `pending` |
 | 5 · Traits y genéricos | Escribir código reutilizable sin perder la seguridad de los tipos | ⬜ `pending` |
@@ -41,7 +41,7 @@ Entender quién es dueño de cada dato y prestarlo sin copiarlo.
 | ID | Tema | Tipo de tema | Tipo de lab | Podrás… | Estado |
 |---|---|---|---|---|---|
 | 2.1 | [La memoria de un programa](labs/02-ownership-and-borrowing/01-program-memory/README.md) | 🎯 `core` | 💭 `concept` | Explicar dónde vive cada dato mientras el programa corre y quién lo libera | 🟨 `built` |
-| 2.2 | Ownership | 🎯 `core` | 🧩 `challenge` | Predecir cuándo un valor se mueve, cuándo se copia y cuándo deja de existir | ⬜ `pending` |
+| 2.2 | [Ownership](labs/02-ownership-and-borrowing/02-ownership/README.md) | 🎯 `core` | 🧩 `challenge` | Predecir cuándo un valor se mueve, cuándo se copia y cuándo deja de existir | 🟨 `built` |
 | 2.3 | Referencias y préstamos | 🎯 `core` | 🧩 `challenge` | Prestar un dato a una función sin perderlo | ⬜ `pending` |
 | 2.4 | Préstamos que modifican | 🎯 `core` | 🧩 `challenge` | Cambiar un dato prestado y entender por qué Rust permite un solo préstamo así a la vez | ⬜ `pending` |
 | 2.5 | Textos y porciones | 🎯 `core` | 🧩 `challenge` | Trabajar con textos y con partes de un texto o de un arreglo sin copiarlos | ⬜ `pending` |
@@ -167,6 +167,6 @@ Hacer varias cosas a la vez sin carreras de datos, hasta un servicio web.
 - **Los proyectos copian la forma del 1.P**: `acceptance/` es un paquete con la biblioteca bajo prueba en `[dev-dependencies]` (por defecto `../my-<dominio>`), y `reference/tests/acceptance.rs` incluye el mismo archivo de pruebas con `#[path]`, así `tools/verify.py` lo corre contra la referencia sin copiarlo.
 - **Lo que el bloque 1 ya enseñó y el 2 puede usar sin presentarlo**: `fn`, `pub`, `->`, el tipo unidad `()`, bloques y `if` como expresiones, `return`, `for`/`while`/`loop`, rangos, `+=`, tuplas, arreglos `[T; N]`, `usize`, `.len()` y el *panic* por índice. `const` solo apareció en las pruebas y en el `BRIEF.md` del 1.P: si un lab lo necesita, lo presenta.
 - **El dinero va en céntimos con enteros** desde el 1.3 (`u32`). Los labs siguientes mantienen la convención cuando hablan de soles.
-- **El 2.1 ya presentó, sin código para completar**: stack y heap, la parte fija de un `String` (24 bytes) y sus letras en el heap, el alcance (*scope*), soltar (*drop*) y la función `drop`, y mostró el error `E0382: borrow of moved value` como adelanto. El 2.2 es dueño de *move*: puede abrir con ese mismo error y explicarlo. `String::from` se usó sin explicar; el 2.5 es su dueño, así que el 2.2 puede usarlo en ejemplos diciendo solo «un texto que vive en el heap».
+- **El 2.2 presentó una API mínima de `String`**: `String::from`, `String::new`, `.len()` (bytes; «en un texto sin tildes, el número de letras»), `.is_empty()`, `.push_str`, `format!` y `==` contra un literal. Evitó a propósito todo `&`: los préstamos son del 2.3, que puede abrir con el `borrow of moved value` de la tarea 3 del 2.2 y con su 💼 («una función casi siempre solo necesita mirar»). Las tildes y `.len()` en bytes quedan para el 2.5.
 - **Los labs del bloque 2 viven en `labs/02-ownership-and-borrowing/`.**
 - **El 1.5 dejó `cargo clippy` con un aviso (`needless_range_loop`)** en su solución, a propósito: el índice es el tema, y su 💼 lo explica. Los iteradores del 4.5 lo resuelven.

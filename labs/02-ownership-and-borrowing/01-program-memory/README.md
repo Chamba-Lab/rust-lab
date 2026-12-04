@@ -73,4 +73,4 @@ Responde cada pregunta antes de abrir su respuesta.
 
 Cuéntalo en un issue de feedback del lab; mejora este lab y los siguientes.
 
-**Siguiente:** 2.2 · Ownership
+**Siguiente:** [2.2 · Ownership](../02-ownership/README.md)
