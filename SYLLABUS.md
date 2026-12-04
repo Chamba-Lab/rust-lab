@@ -14,7 +14,7 @@
 | Bloque | Al terminar podrás… | Estado |
 |---|---|---|
 | 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | 🟨 `built` |
-| 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | ⬜ `pending` (2.1 a 2.5 🟨 `built`) |
+| 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | 🟨 `built` |
 | 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` |
 | 4 · Errores, colecciones e iteradores | Manejar fallos sin detener el programa y procesar colecciones de datos | ⬜ `pending` |
 | 5 · Traits y genéricos | Escribir código reutilizable sin perder la seguridad de los tipos | ⬜ `pending` |
@@ -45,7 +45,7 @@ Entender quién es dueño de cada dato y prestarlo sin copiarlo.
 | 2.3 | [Referencias y préstamos](labs/02-ownership-and-borrowing/03-references/README.md) | 🎯 `core` | 🧩 `challenge` | Prestar un dato a una función sin perderlo | 🟨 `built` |
 | 2.4 | [Préstamos que modifican](labs/02-ownership-and-borrowing/04-mutable-references/README.md) | 🎯 `core` | 🧩 `challenge` | Cambiar un dato prestado y entender por qué Rust permite un solo préstamo así a la vez | 🟨 `built` |
 | 2.5 | [Textos y porciones](labs/02-ownership-and-borrowing/05-strings-and-slices/README.md) | 🎯 `core` | 🧩 `challenge` | Trabajar con textos y con partes de un texto o de un arreglo sin copiarlos | 🟨 `built` |
-| 2.P | Proyecto: contador de palabras | 🎯 `core` | 🏗️ `project` | Analizar un texto desde cero (palabras, líneas, la palabra más larga) sin copias innecesarias | ⬜ `pending` |
+| 2.P | [Proyecto: contador de palabras](labs/02-ownership-and-borrowing/project-word-counter/README.md) | 🎯 `core` | 🏗️ `project` | Analizar un texto desde cero (palabras, líneas, la palabra más larga) sin copias innecesarias | 🟨 `built` |
 
 ## Bloque 3 · Modelar datos con tipos
 Representar un dominio con tus propios tipos y tratar cada caso.
@@ -171,5 +171,8 @@ Hacer varias cosas a la vez sin carreras de datos, hasta un servicio web.
 - **El 2.3 enseñó `&T`, `*` para seguir una referencia (y que los métodos la siguen solos), recorrer un arreglo prestado y la referencia colgante (`E0515`).** Usó `&String` en los parámetros y dejó a propósito el aviso de Clippy `ptr_arg` («writing &String instead of &str»), explicado en su 💼: el 2.5 lo resuelve con `&str`. El 2.4 puede abrir con «¿y si quiero cambiar lo que me prestaron?»: el 2.3 dijo que eso no se puede con `&`, sin mostrar el error.
 - **El 2.4 enseñó `&mut T`, `*r = …`, `for x in &mut arreglo`, la regla «muchos `&` o un solo `&mut`» (`E0499`, `E0502`, `E0596`) y que un préstamo dura hasta su último uso.** También pasó un `&String` a `push_str` sin explicar la conversión: el 2.5, dueño de `&str`, puede cerrar ese cabo y quitar los avisos `ptr_arg` que dejaron el 2.3 y el 2.4. Ningún lab mostró todavía tildes en un `.len()`: los títulos del 2.3 se escribieron sin tildes a propósito.
 - **El 2.5 enseñó `&[T]`, `&str` (y que `&String` se convierte solo), `.to_string()`, `.chars()`, `push`, `as_bytes()`, `b' '` y por qué `.len()` cuenta bytes.** Desde aquí las firmas usan `&str` y `&[T]`, no `&String` ni `&[T; N]`. El 2.P puede recibir listas de cualquier largo: es la deuda que el `REVIEW.md` del 1.P dejó anotada. Sigue sin haber `Vec` (4.3), `Option` (3.5) ni iteradores encadenados (4.5): `for` sobre `.chars()` o sobre una porción es lo permitido.
+- **El 2.P presentó, solo en su `BRIEF.md`, `split_whitespace()`, `lines()` y los escapes `
+`, `	` y ``.** El bloque 3 puede usarlos en ejemplos; un lab que los necesite en una tarea los presenta en Conceptos.
+- **Bloque 3** vive en `labs/03-modeling-with-types/` (nombre propuesto). Su 3.1 puede abrir con la tupla de cuatro valores que el 1.P evitó y con «la tupla no tiene nombres» del 1.5: un `struct` les pone nombre. El 3.5 cierra la deuda del 21 del 1.P (`Option`).
 - **Los labs del bloque 2 viven en `labs/02-ownership-and-borrowing/`.**
 - **El 1.5 dejó `cargo clippy` con un aviso (`needless_range_loop`)** en su solución, a propósito: el índice es el tema, y su 💼 lo explica. Los iteradores del 4.5 lo resuelven.

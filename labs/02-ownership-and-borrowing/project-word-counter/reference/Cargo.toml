@@ -1,0 +1,13 @@
+[package]
+name = "rust-lab-2-p-reference"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# The library is called "words", like the package the brief asks you to
+# create, so the acceptance tests use the same name for both.
+[lib]
+name = "words"
+path = "src/lib.rs"
+
+[dependencies]
