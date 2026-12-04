@@ -137,7 +137,7 @@ El banco cobra una comisión de mantenimiento según el saldo: con menos de 1000
 **Validado por:** `task1_monthly_fee_by_balance`
 
 ### Tarea 2 · Un depósito a varios años
-Vuelve la tarea 3 del 1.2, ahora con cualquier número de años: cada año el saldo se multiplica por `1.0 + yearly_rate`. Con 0 años, el saldo es el depósito.
+Es la tarea 3 del 1.2, ahora con cualquier número de años: cada año el saldo se multiplica por `1.0 + yearly_rate`. Con 0 años, el saldo es el depósito.
 
 🔮 **Predict first:** si el bucle es `for _ in 1..years`, ¿cuántas veces corre el cuerpo con `years = 3`? Anota el número.
 

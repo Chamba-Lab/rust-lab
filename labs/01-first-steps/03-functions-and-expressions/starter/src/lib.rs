@@ -12,7 +12,7 @@ pub fn line_total(unit_price: u32, quantity: u32) -> u32 {
     todo!()
 }
 
-// Task 2: write your function `tax` here.
+// Task 2: write your function tax here.
 
 /// Task 2: a subtotal plus its IGV.
 pub fn total_with_tax(subtotal: u32) -> u32 {
