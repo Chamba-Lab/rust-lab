@@ -13,7 +13,7 @@
 ## El camino de un vistazo
 | Bloque | Al terminar podrás… | Estado |
 |---|---|---|
-| 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | ⬜ `pending` (1.1 a 1.5 🟨 `built`) |
+| 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | 🟨 `built` |
 | 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | ⬜ `pending` |
 | 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` |
 | 4 · Errores, colecciones e iteradores | Manejar fallos sin detener el programa y procesar colecciones de datos | ⬜ `pending` |
@@ -33,7 +33,7 @@ Escribir y probar programas pequeños en Rust.
 | 1.3 | [Funciones y expresiones](labs/01-first-steps/03-functions-and-expressions/README.md) | 🎯 `core` | 🧩 `challenge` | Escribir funciones que devuelven valores y entender por qué un punto y coma cambia el resultado | 🟨 `built` |
 | 1.4 | [Control de flujo](labs/01-first-steps/04-control-flow/README.md) | 🎯 `core` | 🧩 `challenge` | Tomar decisiones y repetir pasos sobre rangos de números | 🟨 `built` |
 | 1.5 | [Tuplas y arreglos](labs/01-first-steps/05-tuples-and-arrays/README.md) | 🎯 `core` | 🧩 `challenge` | Agrupar varios valores y recorrerlos sin salirte de sus límites | 🟨 `built` |
-| 1.P | Proyecto: calculadora de notas | 🎯 `core` | 🏗️ `project` | Calcular desde cero promedios, notas finales y estadísticas de un curso, con todo lo del bloque 1 | ⬜ `pending` |
+| 1.P | [Proyecto: calculadora de notas](labs/01-first-steps/project-grades/README.md) | 🎯 `core` | 🏗️ `project` | Calcular desde cero promedios, notas finales y estadísticas de un curso, con todo lo del bloque 1 | 🟨 `built` |
 
 ## Bloque 2 · Ownership y préstamos
 Entender quién es dueño de cada dato y prestarlo sin copiarlo.
@@ -164,8 +164,8 @@ Hacer varias cosas a la vez sin carreras de datos, hasta un servicio web.
 
 ## Notas para los siguientes labs
 - **Copia la forma del 1.2**: `Cargo.toml` con `[lib] name` igual en `starter/` y `solution/` (el paquete cambia de nombre por variante), `tests/tasks.rs` idéntico en las dos variantes, `#![allow(unused_variables)]` solo en el starter, con su comentario, y `#[track_caller]` en los helpers de aserción para que el fallo apunte a la línea de la prueba.
-- **Las firmas ya no se explican en Escenario**: el 1.3 enseñó `fn`, `->`, `pub`, el tipo unidad `()` y que un bloque vale su última expresión.
-- **El 1.4 enseñó `+=` y los demás operadores compuestos**, los operadores de comparación y lógicos, y que una condición tiene que ser un `bool`. Los labs siguientes los usan sin presentarlos.
-- **El dinero va en céntimos con enteros** desde el 1.3 (`u32`), como recomienda el 💼 del 1.2. Los labs siguientes mantienen la convención cuando hablan de soles.
-- **1.P solo puede usar arreglos de tamaño fijo** (`[u32; N]`): los *slices* son del 2.5 y `Vec` del 4.3. Tampoco hay `Option` (3.5) ni `String` (2.5), así que un caso imposible se representa con un valor fuera de escala y el `REVIEW.md` lo discute como deuda.
+- **Los proyectos copian la forma del 1.P**: `acceptance/` es un paquete con la biblioteca bajo prueba en `[dev-dependencies]` (por defecto `../my-<dominio>`), y `reference/tests/acceptance.rs` incluye el mismo archivo de pruebas con `#[path]`, así `tools/verify.py` lo corre contra la referencia sin copiarlo.
+- **Lo que el bloque 1 ya enseñó y el 2 puede usar sin presentarlo**: `fn`, `pub`, `->`, el tipo unidad `()`, bloques y `if` como expresiones, `return`, `for`/`while`/`loop`, rangos, `+=`, tuplas, arreglos `[T; N]`, `usize`, `.len()` y el *panic* por índice. `const` solo apareció en las pruebas y en el `BRIEF.md` del 1.P: si un lab lo necesita, lo presenta.
+- **El dinero va en céntimos con enteros** desde el 1.3 (`u32`). Los labs siguientes mantienen la convención cuando hablan de soles.
+- **2.1** puede apoyarse en dos efectos que el bloque 1 mostró sin explicar: los arreglos se pasan a las funciones por copia (todas las funciones del 1.5 y del 1.P reciben `[u32; N]`), y el 1.5 dejó para el 2.5 las listas de cualquier largo. Es un buen puente para el stack.
 - **El 1.5 dejó `cargo clippy` con un aviso (`needless_range_loop`)** en su solución, a propósito: el índice es el tema, y su 💼 lo explica. Los iteradores del 4.5 lo resuelven.
