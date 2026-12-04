@@ -14,7 +14,7 @@
 | Bloque | Al terminar podrás… | Estado |
 |---|---|---|
 | 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | 🟨 `built` |
-| 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | ⬜ `pending` (2.1 a 2.3 🟨 `built`) |
+| 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | ⬜ `pending` (2.1 a 2.4 🟨 `built`) |
 | 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` |
 | 4 · Errores, colecciones e iteradores | Manejar fallos sin detener el programa y procesar colecciones de datos | ⬜ `pending` |
 | 5 · Traits y genéricos | Escribir código reutilizable sin perder la seguridad de los tipos | ⬜ `pending` |
@@ -43,7 +43,7 @@ Entender quién es dueño de cada dato y prestarlo sin copiarlo.
 | 2.1 | [La memoria de un programa](labs/02-ownership-and-borrowing/01-program-memory/README.md) | 🎯 `core` | 💭 `concept` | Explicar dónde vive cada dato mientras el programa corre y quién lo libera | 🟨 `built` |
 | 2.2 | [Ownership](labs/02-ownership-and-borrowing/02-ownership/README.md) | 🎯 `core` | 🧩 `challenge` | Predecir cuándo un valor se mueve, cuándo se copia y cuándo deja de existir | 🟨 `built` |
 | 2.3 | [Referencias y préstamos](labs/02-ownership-and-borrowing/03-references/README.md) | 🎯 `core` | 🧩 `challenge` | Prestar un dato a una función sin perderlo | 🟨 `built` |
-| 2.4 | Préstamos que modifican | 🎯 `core` | 🧩 `challenge` | Cambiar un dato prestado y entender por qué Rust permite un solo préstamo así a la vez | ⬜ `pending` |
+| 2.4 | [Préstamos que modifican](labs/02-ownership-and-borrowing/04-mutable-references/README.md) | 🎯 `core` | 🧩 `challenge` | Cambiar un dato prestado y entender por qué Rust permite un solo préstamo así a la vez | 🟨 `built` |
 | 2.5 | Textos y porciones | 🎯 `core` | 🧩 `challenge` | Trabajar con textos y con partes de un texto o de un arreglo sin copiarlos | ⬜ `pending` |
 | 2.P | Proyecto: contador de palabras | 🎯 `core` | 🏗️ `project` | Analizar un texto desde cero (palabras, líneas, la palabra más larga) sin copias innecesarias | ⬜ `pending` |
 
@@ -169,5 +169,6 @@ Hacer varias cosas a la vez sin carreras de datos, hasta un servicio web.
 - **El dinero va en céntimos con enteros** desde el 1.3 (`u32`). Los labs siguientes mantienen la convención cuando hablan de soles.
 - **El 2.2 presentó una API mínima de `String`**: `String::from`, `String::new`, `.len()` (bytes; «en un texto sin tildes, el número de letras»), `.is_empty()`, `.push_str`, `format!` y `==` contra un literal. Evitó a propósito todo `&`: los préstamos son del 2.3, que puede abrir con el `borrow of moved value` de la tarea 3 del 2.2 y con su 💼 («una función casi siempre solo necesita mirar»). Las tildes y `.len()` en bytes quedan para el 2.5.
 - **El 2.3 enseñó `&T`, `*` para seguir una referencia (y que los métodos la siguen solos), recorrer un arreglo prestado y la referencia colgante (`E0515`).** Usó `&String` en los parámetros y dejó a propósito el aviso de Clippy `ptr_arg` («writing &String instead of &str»), explicado en su 💼: el 2.5 lo resuelve con `&str`. El 2.4 puede abrir con «¿y si quiero cambiar lo que me prestaron?»: el 2.3 dijo que eso no se puede con `&`, sin mostrar el error.
+- **El 2.4 enseñó `&mut T`, `*r = …`, `for x in &mut arreglo`, la regla «muchos `&` o un solo `&mut`» (`E0499`, `E0502`, `E0596`) y que un préstamo dura hasta su último uso.** También pasó un `&String` a `push_str` sin explicar la conversión: el 2.5, dueño de `&str`, puede cerrar ese cabo y quitar los avisos `ptr_arg` que dejaron el 2.3 y el 2.4. Ningún lab mostró todavía tildes en un `.len()`: los títulos del 2.3 se escribieron sin tildes a propósito.
 - **Los labs del bloque 2 viven en `labs/02-ownership-and-borrowing/`.**
 - **El 1.5 dejó `cargo clippy` con un aviso (`needless_range_loop`)** en su solución, a propósito: el índice es el tema, y su 💼 lo explica. Los iteradores del 4.5 lo resuelven.
