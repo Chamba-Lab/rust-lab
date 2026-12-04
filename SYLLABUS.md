@@ -15,7 +15,7 @@
 |---|---|---|
 | 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | 🟨 `built` |
 | 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | 🟨 `built` |
-| 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` (3.1 a 3.5 🟨 `built`) |
+| 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` (3.1 a 3.6 🟨 `built`) |
 | 4 · Errores, colecciones e iteradores | Manejar fallos sin detener el programa y procesar colecciones de datos | ⬜ `pending` |
 | 5 · Traits y genéricos | Escribir código reutilizable sin perder la seguridad de los tipos | ⬜ `pending` |
 | 6 · Un programa de verdad | Armar una herramienta de línea de comandos con dependencias, pruebas y buenas prácticas | ⬜ `pending` |
@@ -57,7 +57,7 @@ Representar un dominio con tus propios tipos y tratar cada caso.
 | 3.3 | [Enums](labs/03-modeling-with-types/03-enums/README.md) | 🎯 `core` | 🧩 `challenge` | Representar un valor que puede ser una de varias formas, cada una con sus datos | 🟨 `built` |
 | 3.4 | [`match` y patrones](labs/03-modeling-with-types/04-match-and-patterns/README.md) | 🎯 `core` | 🧩 `challenge` | Tratar cada caso posible sin olvidarte de ninguno | 🟨 `built` |
 | 3.5 | [Valores que pueden faltar](labs/03-modeling-with-types/05-missing-values/README.md) | 🎯 `core` | 🧩 `challenge` | Representar la ausencia de un valor sin `null` y operar con números sin desbordes | 🟨 `built` |
-| 3.6 | Módulos y visibilidad | 🎯 `core` | 🧩 `challenge` | Repartir el código en módulos y decidir qué se ve desde fuera | ⬜ `pending` |
+| 3.6 | [Módulos y visibilidad](labs/03-modeling-with-types/06-modules-and-visibility/README.md) | 🎯 `core` | 🧩 `challenge` | Repartir el código en módulos y decidir qué se ve desde fuera | 🟨 `built` |
 | 3.P | Proyecto: inventario de una tienda | 🎯 `core` | 🏗️ `project` | Modelar desde cero productos, existencias y movimientos de una tienda con tipos que no admiten estados inválidos | ⬜ `pending` |
 
 ## Bloque 4 · Errores, colecciones e iteradores
@@ -178,5 +178,6 @@ Hacer varias cosas a la vez sin carreras de datos, hasta un servicio web.
 - **El 3.3 enseñó `enum` con variantes sin datos, con campos y de tupla, `match` como expresión, patrones que extraen datos, `{ .. }` y `(..)`, `match self` y el aviso `unused variable` en un patrón.** Mostró `E0004` una vez (tarea 4) y dejó para el 3.4: `_`, `|` para juntar ramas («el 3.4 muestra cómo juntar las ramas que dan lo mismo»: `is_finished` es el ejemplo natural), guardas, `if let`, patrones anidados y el detalle de la exhaustividad. Su 💼 recomienda evitar `_ =>` sobre enums propios: el 3.4 debe mostrar ese costo.
 - **El 3.4 enseñó `|`, `_`, valores y rangos `a..=b` en patrones, patrones anidados en variantes, `match` sobre tuplas, guardas (y que no cuentan para la exhaustividad), `if let`, `matches!`, `unreachable pattern`, y a seguir la sugerencia de `cargo clippy`.** Presentó `&'static str` como «texto entre comillas guardado en el programa» y dejó el `'static` para el 5.3. No usó `@`, `let else` ni las cadenas `if let … && …`: `let else` es del 3.5.
 - **El 3.5 enseñó `Option<T>` (`Some`, `None`), `match`/`if let` sobre él, `let else`, `?` con `Option` (porque Clippy lo pide al ver un `let else` que devuelve `None`), `unwrap`, `unwrap_or`, `is_some`/`is_none` (solo en Conceptos) y `checked_add`/`sub`/`mul`/`div`.** Cerró la deuda del 21 del 1.P. El bloque 4 puede presentar `Result` diciendo que `?` «funciona igual». Su solución deja a propósito el aviso de Clippy `manual implementation of Iterator::find` (`for` que devuelve `Some(x)`), explicado en su 💼: las *closures* son del 4.5.
+- **El 3.6 enseñó `mod` en línea y en archivo (`src/x.rs`), rutas `crate::`, `super::` y relativas, `use`, privado por defecto (lo ven el módulo y sus hijos), `pub(crate)`, campos privados entre módulos, `pub use` para la entrada de la biblioteca, que `tests/` es otro *crate*, `{:02}` en `format!` y `cargo test --test <nombre>`.** Es el primer lab con varios archivos en `src/`: `tools/verify.py` no necesitó cambios. Mencionó `#[cfg(test)] mod tests` solo para anunciar el 6.2.
 - **Los labs del bloque 2 viven en `labs/02-ownership-and-borrowing/`.**
 - **El 1.5 dejó `cargo clippy` con un aviso (`needless_range_loop`)** en su solución, a propósito: el índice es el tema, y su 💼 lo explica. Los iteradores del 4.5 lo resuelven.
