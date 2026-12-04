@@ -65,7 +65,7 @@ Rust no tiene constructores: `new` es una función asociada común, y llamarla `
 `c.add(5)` es lo mismo que `Counter::add(&mut c, 5)`: Rust pide prestado `c` solo, con el tipo de préstamo que dice la firma. Elige siempre la forma más débil que alcance: `&self` si solo lees, `&mut self` si cambias y `self` solo si después de llamar al método la instancia no debe usarse más.
 
 ### Campos privados
-Los campos de `ParkingLot` no llevan `pub`: fuera de `lib.rs`, ni las pruebas ni nadie puede leerlos o cambiarlos, solo usar los métodos. Así nadie puede dejar la playa con más autos que sitios. El lab 3.6 explica la visibilidad completa; por ahora basta con esto: lo que no es `pub` solo se usa dentro del archivo.
+Los campos de `ParkingLot` no llevan `pub`: fuera de `lib.rs`, ni las pruebas ni nadie puede leerlos o cambiarlos, solo usar los métodos. Así nadie puede dejar la playa con más autos que sitios. El lab 3.6 explica la visibilidad completa; por ahora basta con esto: lo que no es `pub` solo se usa dentro de su módulo, que por ahora es el archivo.
 
 ## 📚 Documentación
 - [The Rust Book, 5.3: Method Syntax](https://doc.rust-lang.org/book/ch05-03-method-syntax.html)
@@ -264,7 +264,7 @@ Es el *move* del 2.2: `close` se queda con la playa, igual que una función que 
 1. `Counter::new` es una función asociada: no tiene `self` y se llama con el nombre del tipo. `value` es un método: necesita una instancia y se llama con un punto.
 2. Porque solo lee. Con `&mut self`, quien la llame necesita una variable `mut` y no puede tener otros préstamos vivos (2.4): pedir más de lo necesario le complica la vida a quien usa el tipo.
 3. Porque `close` recibe `self`: la instancia se movió al método, que la soltó al terminar.
-4. Que solo el código de `lib.rs`, es decir, los métodos, puede cambiarlos. Si los métodos cuidan la regla «autos ≤ sitios», nadie de fuera puede romperla.
+4. Que solo el código de su módulo, aquí `lib.rs` y en la práctica los métodos, puede cambiarlos. Si los métodos cuidan la regla «autos ≤ sitios», nadie de fuera puede romperla.
 5. Si el método solo mira (`&self`), si cambia la instancia (`&mut self`) o si se la queda (`self`).
 </details>
 

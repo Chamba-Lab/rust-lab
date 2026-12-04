@@ -79,7 +79,7 @@ Student {
 Qué es exactamente lo que `derive` genera (un *trait*) es tema del bloque 5; por ahora basta saber que se pide así.
 
 ### `pub` en los campos
-Fuera del archivo donde se define, un campo sin `pub` no se puede leer. Los *structs* de este lab tienen todos sus campos `pub` para que las pruebas los lean; el lab 3.6 explica cuándo conviene esconderlos.
+Fuera del módulo donde se define (por ahora, el archivo), un campo sin `pub` no se puede leer. Los *structs* de este lab tienen todos sus campos `pub` para que las pruebas los lean; el lab 3.6 explica cuándo conviene esconderlos.
 
 ## 📚 Documentación
 - [The Rust Book, 5.1: Defining and Instantiating Structs](https://doc.rust-lang.org/book/ch05-01-defining-structs.html)
