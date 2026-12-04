@@ -279,7 +279,7 @@ assertion `left == right` failed
 **Autoevaluación.**
 1. La señal: con todo `mut`, quien lee ya no sabe qué valores cambian y tiene que revisar cada línea.
 2. `let x = x + 1;` crea una variable nueva (*shadowing*) y compila sin `mut`. `x = x + 1;` cambia la misma variable y solo compila si `x` se declaró con `let mut`.
-3. La edad cabe en un `u8` (0 a 255). Los habitantes de un país pasan de 255, y algunos países pasan de 2 mil millones: `u32` sirve hoy, `u64` deja margen. Un `u8` en ese caso desbordaría como en la tarea 2.
+3. La edad cabe en un `u8` (0 a 255). Los habitantes de un país pasan de 255, y India y China pasan de mil millones: `u32` llega a unos 4 mil millones y sirve hoy, `u64` deja margen. Un `u8` en ese caso desbordaría como en la tarea 2.
 4. Porque la división ya ocurrió entre enteros y perdió los decimales antes de convertir: el `as f64` solo convierte el 7.
 5. Porque en `release` los desbordes no detienen el programa: el número da la vuelta y las pruebas solo fallan si justo comparan ese caso (la tarea 2 dio 160 en vez de 4000).
 </details>

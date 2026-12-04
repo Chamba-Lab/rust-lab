@@ -53,9 +53,9 @@ Una función que solo lee texto pide `&str`: así acepta un `String` prestado, u
 Rust guarda todo texto en **UTF-8**, la codificación de casi toda la web. Un texto no se indexa con un número: `text[0]` no compila (`the type str cannot be indexed by {integer}`). Para recorrer un texto carácter por carácter, usas `.chars()` en un `for`; cada elemento es un `char` (el tipo de una letra, del 1.2), que se agrega a un `String` con `push`:
 
 ```rust
-let mut upper = String::new();
+let mut copy = String::new();
 for c in "ñandú".chars() {
-    upper.push(c);
+    copy.push(c);
 }
 ```
 
@@ -112,7 +112,7 @@ La línea `#![allow(unused_variables)]` apaga los avisos de parámetros sin usar
 `average` recibe las notas como `&[u32]` y devuelve su promedio con decimales. Sin notas, el promedio es `0.0`. La prueba le pasa un arreglo de 3, uno de 10, una parte de ese arreglo y una porción vacía.
 
 - [ ] Escribe el cuerpo, recorriendo la porción con `for`.
-- [ ] Corre `cargo test task2`. Si una aserción compara `NaN`, revisa qué pasa al dividir entre una porción vacía.
+- [ ] Corre `cargo test task2`. Si el mensaje dice `pero salió NaN`, revisa qué pasa al dividir entre una porción vacía.
 
 **Validado por:** `task2_average_of_any_number_of_grades`
 
@@ -224,7 +224,7 @@ error[E0502]: cannot borrow `message` as mutable because it is also borrowed as 
 
 `word` es un préstamo de `message`, y `clear()` necesita un préstamo mutable: la regla del 2.4. Sin ella, `word` apuntaría a letras borradas. El compilador sabe que la porción viene de `message` porque la firma devuelve un `&str` sacado del `&str` que recibe; el lab 5.3 explica cómo lo deduce.
 
-**Tarea 2.** Sin el caso vacío, la porción vacía da `left: NaN, right: 0.0`: 0 / 0 en `f64` es `NaN` (*not a number*), y `NaN` no es igual a nada, ni a sí mismo.
+**Tarea 2.** Sin el caso vacío, la porción vacía da `se esperaba 0, pero salió NaN`: 0 / 0 en `f64` es `NaN` (*not a number*), y `NaN` no es igual a nada, ni a sí mismo.
 
 ```rust
 if grades.is_empty() {
@@ -236,6 +236,8 @@ for grade in grades {
 }
 sum as f64 / grades.len() as f64
 ```
+
+Cada `grade` es un `&u32`, y `sum += grade` compila igual: la suma acepta una referencia a un número a la derecha (2.3). Las comparaciones no: ahí sigue haciendo falta `*`.
 
 **Tarea 3.** `"Ñandú".len()` devuelve 7:
 

@@ -24,7 +24,7 @@ fn main() {
 }   // aquí termina main: se libera la memoria de name en el heap, y se saca el marco
 ```
 
-`count` vive entero en el stack. `name` tiene dos partes: en el stack, un bloque fijo de 24 bytes (en una computadora de 64 bits) con tres números: la dirección de las letras en el heap, cuántas letras tiene (`len`, 4) y cuánto espacio reservó (`capacity`, 4). Las letras mismas están en el heap, porque su cantidad puede cambiar. Medido con `std::mem::size_of` en Rust 1.100.1: `u32` = 4, `[u32; 7]` = 28, `(u32, u32)` = 8, `usize` = 8 y `String` = 24, siempre 24, diga lo que diga el texto.
+`count` vive entero en el stack. `name` tiene dos partes: en el stack, un bloque fijo de 24 bytes (en una computadora de 64 bits) con tres números: la dirección de las letras en el heap, cuántos bytes ocupan sus letras (`len`, 4; el 2.5 explica por qué no siempre es lo mismo que el número de letras) y cuánto espacio reservó (`capacity`, 4). Las letras mismas están en el heap, porque su cantidad puede cambiar. Medido con `std::mem::size_of` en Rust 1.100.1: `u32` = 4, `[u32; 7]` = 28, `(u32, u32)` = 8, `usize` = 8 y `String` = 24, siempre 24, diga lo que diga el texto.
 
 ```mermaid
 flowchart LR

@@ -93,7 +93,7 @@ println!("{s}");    // 5
 | `add_sale` | Suma una venta al total del día | 1 |
 | `add_note` | Agrega una nota al registro del día | 2 |
 | `apply_discount` | Baja cada precio de una lista en un porcentaje | 3 |
-| `transfer` | Pasa plata de una caja a otra | 4 |
+| `transfer` | Pasa dinero de una caja a otra | 4 |
 
 La línea `#![allow(unused_variables)]` apaga los avisos de parámetros sin usar; bórrala al terminar.
 

@@ -70,7 +70,7 @@ Las pruebas están en [`acceptance/tests/acceptance.rs`](acceptance/tests/accept
 Casi todo viene de los labs del bloque. Esto no lo enseñó ninguno:
 
 - **Crear una biblioteca:** el lab 1.1 creó un programa con `cargo new`. Una biblioteca se crea con `--lib`, y `--name` le pone al paquete un nombre distinto del de la carpeta: `cargo new --lib my-grades --name grades`. La plantilla trae una función `add` de ejemplo y una prueba; reemplázalas.
-- **Empezar con todo en `todo!()`:** las pruebas de aceptación usan las seis funciones, así que no compilan hasta que existan todas. Escribe primero las seis firmas con `todo!()` como cuerpo, como en los starters, y complétalas de a una.
+- **Empezar con todo en `todo!()`:** las pruebas de aceptación usan las seis funciones, así que no compilan hasta que existan todas. Escribe primero las seis firmas con `todo!()` como cuerpo, como en los starters, y complétalas una por una.
 - **Constantes (`const`), opcional:** `const PASSING_GRADE: u32 = 11;` le da nombre a un valor que no cambia nunca. Se escribe en mayúsculas y siempre con su tipo, y se puede usar en cualquier función del archivo. Las pruebas del 1.5 usan una (`WEEK`).
 
 ## Fijo y libre

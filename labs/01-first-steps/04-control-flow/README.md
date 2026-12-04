@@ -225,14 +225,13 @@ Verificado en Windows 11, con PowerShell 5.1 y Git Bash, y Rust 1.100.1.
 
 ```text
 error[E0317]: `if` may be missing an `else` clause
-  --> src\lib.rs:…:12
+  --> src\lib.rs:13:40
    |
-   |       } else if balance < 500_000 {
-   |  ____________^
-   | |         500
-   | |         --- found here
-   | |     }
-   | |_____^ expected `u32`, found `()`
+13 |     if balance < 100_000 { 1000 } else if balance < 500_000 { 500 }
+   |                                        ^^^^^^^^^^^^^^^^^^^^^^^---^^
+   |                                        |                      |
+   |                                        |                      found here
+   |                                        expected `u32`, found `()`
    |
    = note: `if` expressions without `else` evaluate to `()`
    = help: consider adding an `else` block that evaluates to the expected type

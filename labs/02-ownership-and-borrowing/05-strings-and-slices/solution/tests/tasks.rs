@@ -12,14 +12,24 @@ fn task1_first_word_of_a_message() {
     assert_eq!(first_word(&message), "mañana");
 }
 
+/// Averages are compared with a small margin: two correct ways of dividing
+/// can differ in the last decimal.
+#[track_caller]
+fn assert_close(actual: f64, expected: f64) {
+    assert!(
+        (actual - expected).abs() < 1e-9,
+        "se esperaba {expected}, pero salió {actual}"
+    );
+}
+
 #[test]
 fn task2_average_of_any_number_of_grades() {
-    assert_eq!(average(&[14, 16, 12]), 14.0);
+    assert_close(average(&[14, 16, 12]), 14.0);
     let section = [14, 8, 11, 17, 10, 11, 5, 19, 12, 9];
-    assert_eq!(average(&section), 11.6);
+    assert_close(average(&section), 11.6);
     // A part of the array: the grades in positions 2, 3 and 4.
-    assert_eq!(average(&section[2..5]), 38.0 / 3.0);
-    assert_eq!(average(&[]), 0.0);
+    assert_close(average(&section[2..5]), 38.0 / 3.0);
+    assert_close(average(&[]), 0.0);
 }
 
 #[test]

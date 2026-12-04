@@ -130,7 +130,7 @@ La cocina y el cliente necesitan cada uno su ticket, con el mismo texto. `two_ti
 ### Tarea 3 · El pedido y su largo
 `order_with_length` devuelve el pedido sin cambios y cuántos bytes tiene, en una tupla: `"pan"` da `("pan", 3)`.
 
-🔮 **Predict first:** el cuerpo `(order, order.len())` no mueve `order` dos veces: `.len()` solo lo mira. ¿Compila? Elige: sí · no.
+🔮 **Predict first:** ¿compila el cuerpo `(order, order.len())`? Elige: sí · no.
 
 - [ ] Escribe ese cuerpo y corre `cargo test task3`.
 - [ ] Compara lo que muestra con tu predicción.
@@ -241,7 +241,7 @@ error[E0382]: borrow of moved value: `order`
    |      value moved here
 ```
 
-La tupla se arma de izquierda a derecha: primero `order` se mueve a la tupla, y después `.len()` intenta mirar un valor que ya se movió. *Borrowed* (prestado) es la palabra del 2.3 para «mirar sin ser dueño». El `help` vuelve a sugerir `.clone()`, que compila, pero copia todo el texto solo para medirlo. Cambiar el orden basta:
+La tupla se arma de izquierda a derecha: primero `order` se mueve a la tupla, y después `.len()` intenta mirar un valor que ya se movió. *Borrowed* (prestado) es la palabra del 2.3 para «mirar sin ser dueño». El `help` vuelve a sugerir `.clone()`, que compila, pero copia todo el texto solo para medirlo. Cambiar el orden basta (las pruebas no detectan un `.clone()` de más, ni en esta tarea ni en la 4: esa regla la revisas tú, como en una revisión de código):
 
 ```rust
 let length = order.len();

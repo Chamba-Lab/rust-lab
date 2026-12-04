@@ -29,7 +29,7 @@ Cambia una sola cosa en una copia de la carpeta del proyecto, corre `cargo test`
 | # | Cambio en `reference/src/lib.rs` | Prueba que se pone en rojo | Fallo real |
 |---|---|---|---|
 | 1 | `final_grade` con `f64`: `grades[0] as f64 * 0.2 + grades[1] as f64 * 0.2 + grades[2] as f64 * 0.3 + grades[3] as f64 * 0.3`, y `.round() as u32` | `final_grade_of_an_exact_half_never_loses_the_half` y `min_final_exam_is_the_lowest_grade_that_passes` | `left: 10, right: 11` y `left: 8, right: 7` |
-| 2 | `final_grade` con `f64` sumando de a pares: `(grades[0] + grades[1]) as f64 * 0.2 + (grades[2] + grades[3]) as f64 * 0.3` | `final_grade_of_an_exact_half_never_loses_the_half` | `left: 9, right: 10` |
+| 2 | `final_grade` con `f64` sumando por pares: `(grades[0] + grades[1]) as f64 * 0.2 + (grades[2] + grades[3]) as f64 * 0.3` | `final_grade_of_an_exact_half_never_loses_the_half` | `left: 9, right: 10` |
 | 3 | Sin redondeo: `points / 100` | `final_grade_rounds_to_the_nearest_whole_number`, `final_grade_of_an_exact_half_never_loses_the_half` y `min_final_exam_is_the_lowest_grade_that_passes` | `left: 11, right: 12` |
 | 4 | `final_grade > PASSING_GRADE` en `is_passing` | `passing_starts_at_eleven`, `passing_count_counts_grades_of_eleven_or_more` y `min_final_exam_is_the_lowest_grade_that_passes` | `assertion failed: is_passing(11)` |
 | 5 | `for final_exam in 0..20` en `min_final_exam_to_pass` | `min_final_exam_is_the_lowest_grade_that_passes` | `left: 21, right: 20` |

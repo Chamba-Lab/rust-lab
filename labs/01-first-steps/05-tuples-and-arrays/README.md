@@ -83,7 +83,7 @@ Un índice es siempre un **`usize`**: un entero sin signo del tamaño de una dir
 ## 🧭 Escenario
 
 ### El código
-[`starter/src/lib.rs`](starter/src/lib.rs) analiza las ventas de una juguería, en céntimos. Una semana es un `[u32; 7]`: el índice 0 es el lunes y el 6 es el domingo. Hay una función por tarea, con su cuerpo como `todo!()`:
+[`starter/src/lib.rs`](starter/src/lib.rs) analiza las ventas de un puesto de jugos, en céntimos. Una semana es un `[u32; 7]`: el índice 0 es el lunes y el 6 es el domingo. Hay una función por tarea, con su cuerpo como `todo!()`:
 
 | Función | Qué devuelve | Tarea |
 |---|---|---|
@@ -102,7 +102,7 @@ La línea `#![allow(unused_variables)]` apaga los avisos de parámetros sin usar
 ### Tarea 1 · Soles y céntimos
 `split_soles` separa un monto en céntimos en soles enteros y los céntimos que sobran: 1250 céntimos son 12 soles con 50 céntimos, y devuelve `(12, 50)`.
 
-- [ ] Devuelve una tupla con las dos partes. La división entera y el resto (`%`) del 1.2 te dan cada una.
+- [ ] Devuelve una tupla con las dos partes. La división entera del 1.2 da los soles, y el resto de esa división, que en Rust se escribe `%` como en Python (`250 % 100` es 50), da los céntimos.
 - [ ] Corre `cargo test task1`. Mira en la prueba cómo separa la tupla que devuelves en `soles` y `cents`.
 
 **Validado por:** `task1_split_into_soles_and_cents`

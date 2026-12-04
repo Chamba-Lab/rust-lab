@@ -184,7 +184,7 @@ help: consider dereferencing the borrow
    |     +
 ```
 
-Rust sigue la referencia solo para llamar métodos. Un operador como `>` compara dos valores del mismo tipo, y `days` es un `&u32`, no un `u32`. `*days > 14` compara el número al que apunta. Con `>=` en vez de `>`, la prueba falla en el borde: `assertion failed: !is_long_loan(&days)`, porque 14 días no es un préstamo largo.
+Rust sigue la referencia solo para llamar métodos. Una comparación como `>` o `==` exige el mismo tipo a los dos lados, y `days` es un `&u32`, no un `u32`. `*days > 14` compara el número al que apunta. La aritmética es más permisiva: `days + 1` sí compila con un `&u32`, porque la biblioteca estándar define la suma para ese caso; no lo hace para `&mut u32`, como verás en el 2.4. Con `>=` en vez de `>`, la prueba falla en el borde: `assertion failed: !is_long_loan(&days)`, porque 14 días no es un préstamo largo.
 
 **Tarea 3.**
 
@@ -214,7 +214,7 @@ error[E0515]: cannot return reference to local variable `label`
 **Autoevaluación.**
 1. Con `String`, quien llama entrega su valor y ya no puede usarlo después. Con `&String`, lo presta y lo sigue teniendo.
 2. Porque una referencia es solo una dirección de memoria, del mismo tamaño siempre. Prestar no copia las letras.
-3. Para llamar métodos, Rust sigue la referencia automáticamente. Los operadores comparan valores del mismo tipo, y `&u32` no es `u32`: hay que desreferenciar con `*`.
+3. Para llamar métodos, Rust sigue la referencia automáticamente. Las comparaciones exigen el mismo tipo a los dos lados, y `&u32` no es `u32`: hay que desreferenciar con `*`. La suma y la resta sí aceptan un `&u32`, pero no un `&mut u32`.
 4. En C la dirección apunta a memoria liberada: el programa puede leer basura, fallar o funcionar por casualidad. Rust no compila ese código (`E0515`).
 5. Porque nadie puede cambiar un valor a través de un `&`. Muchos lectores a la vez no pueden pisarse.
 </details>

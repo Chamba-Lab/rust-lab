@@ -37,7 +37,7 @@ fn seconds_in_minutes(minutes: u32) -> u32 {
 
 Rust deduce el tipo de una variable, pero no los de los parámetros: se escriben siempre. Así, quien llama a la función sabe qué darle y qué recibe sin leer el cuerpo. Una función se llama como en Python, `seconds_in_minutes(5)`, y puede llamar a otras.
 
-Una función sin `pub` delante es **privada** (*private*): solo la usa el código del mismo archivo. Con `pub` es **pública**, y la ven quienes usan tu biblioteca, como las pruebas del lab.
+Una función sin `pub` delante es **privada** (*private*): solo la usa el código del mismo módulo, que por ahora es el mismo archivo (el lab 3.6 explica los módulos). Con `pub` es **pública**, y la ven quienes usan tu biblioteca, como las pruebas del lab.
 
 ### Expresiones y sentencias (*expressions*, *statements*)
 Rust divide el código en dos clases. Una **expresión** produce un valor: `5`, `minutes * 60` o `seconds_in_minutes(5)`. Una **sentencia** hace algo y no produce un valor que se pueda usar: `let x = 5;` es una sentencia, y por eso esto no compila:
@@ -79,7 +79,7 @@ fn double(n: i32) -> i32 {
 ## 🧭 Escenario
 
 ### El código
-[`starter/src/lib.rs`](starter/src/lib.rs) calcula la boleta de una bodega. Todos los montos están en **céntimos** y son enteros: 1000 céntimos son 10 soles. Trae tres funciones públicas con su cuerpo como `todo!()`, y un comentario donde vas a escribir una función tuya:
+[`starter/src/lib.rs`](starter/src/lib.rs) calcula la boleta de una tienda de barrio. Todos los montos están en **céntimos** y son enteros: 1000 céntimos son 10 soles. Trae tres funciones públicas con su cuerpo como `todo!()`, y un comentario donde vas a escribir una función tuya:
 
 | Función | Qué devuelve | Tarea |
 |---|---|---|
@@ -115,12 +115,12 @@ El IGV es el impuesto a las ventas de Perú: el 18 % del monto, **redondeado al 
 - [ ] Donde dice `// Task 2: write your function tax here.`, escribe la función `tax`: recibe un `amount` de tipo `u32` y devuelve su IGV redondeado. Escríbela primero sin `-> u32`.
 - [ ] En `total_with_tax`, devuelve el subtotal más `tax(subtotal)`, y corre `cargo test task2`.
 - [ ] Compara lo que muestra con tu predicción.
-- [ ] Deja una versión que compile y pase la prueba. `tax` no lleva `pub`: es un detalle interno de la bodega.
+- [ ] Deja una versión que compile y pase la prueba. `tax` no lleva `pub`: es un detalle interno de la tienda.
 
 **Validado por:** `task2_subtotal_plus_tax`
 
 ### Tarea 3 · Lo que se paga en efectivo
-Como ya casi no circulan monedas de 1 y 5 céntimos, la bodega cobra en efectivo redondeando el total **hacia abajo** a los 10 céntimos, a favor del cliente: una boleta de 1174 se paga con 1170.
+Como ya casi no circulan monedas de 1 y 5 céntimos, la tienda cobra en efectivo redondeando el total **hacia abajo** a los 10 céntimos, a favor del cliente: una boleta de 1174 se paga con 1170.
 
 - [ ] Escribe `cash_total` llamando a tus funciones: el total de la línea, con su IGV, redondeado hacia abajo a los 10 céntimos.
 - [ ] Corre `cargo test`: las tres pruebas en verde.
