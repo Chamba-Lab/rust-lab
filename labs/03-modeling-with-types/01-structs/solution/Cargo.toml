@@ -1,0 +1,13 @@
+[package]
+name = "rust-lab-3-1-solution"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# The library is called "structs" in starter/ and solution/, so the same
+# tests in tests/tasks.rs work in both.
+[lib]
+name = "structs"
+path = "src/lib.rs"
+
+[dependencies]

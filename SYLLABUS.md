@@ -15,7 +15,7 @@
 |---|---|---|
 | 1 · Primeros pasos | Escribir y probar programas pequeños en Rust | 🟨 `built` |
 | 2 · Ownership y préstamos | Entender quién es dueño de cada dato y prestarlo sin copiarlo | 🟨 `built` |
-| 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | ⬜ `pending` |
+| 3 · Modelar datos con tipos | Representar un dominio con tus propios tipos y tratar cada caso | 🟨 `built` |
 | 4 · Errores, colecciones e iteradores | Manejar fallos sin detener el programa y procesar colecciones de datos | ⬜ `pending` |
 | 5 · Traits y genéricos | Escribir código reutilizable sin perder la seguridad de los tipos | ⬜ `pending` |
 | 6 · Un programa de verdad | Armar una herramienta de línea de comandos con dependencias, pruebas y buenas prácticas | ⬜ `pending` |
@@ -52,13 +52,13 @@ Representar un dominio con tus propios tipos y tratar cada caso.
 
 | ID | Tema | Tipo de tema | Tipo de lab | Podrás… | Estado |
 |---|---|---|---|---|---|
-| 3.1 | Structs | 🎯 `core` | 🧩 `challenge` | Agrupar datos relacionados en un tipo propio con nombre | ⬜ `pending` |
-| 3.2 | Métodos | 🎯 `core` | 🧩 `challenge` | Darle comportamiento a tus tipos y elegir cómo recibe cada método a su dueño | ⬜ `pending` |
-| 3.3 | Enums | 🎯 `core` | 🧩 `challenge` | Representar un valor que puede ser una de varias formas, cada una con sus datos | ⬜ `pending` |
-| 3.4 | `match` y patrones | 🎯 `core` | 🧩 `challenge` | Tratar cada caso posible sin olvidarte de ninguno | ⬜ `pending` |
-| 3.5 | Valores que pueden faltar | 🎯 `core` | 🧩 `challenge` | Representar la ausencia de un valor sin `null` y operar con números sin desbordes | ⬜ `pending` |
-| 3.6 | Módulos y visibilidad | 🎯 `core` | 🧩 `challenge` | Repartir el código en módulos y decidir qué se ve desde fuera | ⬜ `pending` |
-| 3.P | Proyecto: inventario de una tienda | 🎯 `core` | 🏗️ `project` | Modelar desde cero productos, existencias y movimientos de una tienda con tipos que no admiten estados inválidos | ⬜ `pending` |
+| 3.1 | [Structs](labs/03-modeling-with-types/01-structs/README.md) | 🎯 `core` | 🧩 `challenge` | Agrupar datos relacionados en un tipo propio con nombre | 🟨 `built` |
+| 3.2 | [Métodos](labs/03-modeling-with-types/02-methods/README.md) | 🎯 `core` | 🧩 `challenge` | Darle comportamiento a tus tipos y elegir cómo recibe cada método a su dueño | 🟨 `built` |
+| 3.3 | [Enums](labs/03-modeling-with-types/03-enums/README.md) | 🎯 `core` | 🧩 `challenge` | Representar un valor que puede ser una de varias formas, cada una con sus datos | 🟨 `built` |
+| 3.4 | [`match` y patrones](labs/03-modeling-with-types/04-match-and-patterns/README.md) | 🎯 `core` | 🧩 `challenge` | Tratar cada caso posible sin olvidarte de ninguno | 🟨 `built` |
+| 3.5 | [Valores que pueden faltar](labs/03-modeling-with-types/05-missing-values/README.md) | 🎯 `core` | 🧩 `challenge` | Representar la ausencia de un valor sin `null` y operar con números sin desbordes | 🟨 `built` |
+| 3.6 | [Módulos y visibilidad](labs/03-modeling-with-types/06-modules-and-visibility/README.md) | 🎯 `core` | 🧩 `challenge` | Repartir el código en módulos y decidir qué se ve desde fuera | 🟨 `built` |
+| 3.P | [Proyecto: inventario de una tienda](labs/03-modeling-with-types/project-store-inventory/README.md) | 🎯 `core` | 🏗️ `project` | Modelar desde cero productos, existencias y movimientos de una tienda con tipos que no admiten estados inválidos | 🟨 `built` |
 
 ## Bloque 4 · Errores, colecciones e iteradores
 Manejar fallos sin detener el programa y procesar colecciones de datos.
@@ -172,6 +172,14 @@ Hacer varias cosas a la vez sin carreras de datos, hasta un servicio web.
 - **El 2.4 enseñó `&mut T`, `*r = …`, `for x in &mut arreglo`, la regla «muchos `&` o un solo `&mut`» (`E0499`, `E0502`, `E0596`) y que un préstamo dura hasta su último uso.** También pasó un `&String` a `push_str` sin explicar la conversión: el 2.5, dueño de `&str`, puede cerrar ese cabo y quitar los avisos `ptr_arg` que dejaron el 2.3 y el 2.4. Ningún lab mostró todavía tildes en un `.len()`: los títulos del 2.3 se escribieron sin tildes a propósito.
 - **El 2.5 enseñó `&[T]`, `&str` (y que `&String` se convierte solo), `.to_string()`, `.chars()`, `push`, `as_bytes()`, `b' '` y por qué `.len()` cuenta bytes.** Desde aquí las firmas usan `&str` y `&[T]`, no `&String` ni `&[T; N]`. El 2.P puede recibir listas de cualquier largo: es la deuda que el `REVIEW.md` del 1.P dejó anotada. Sigue sin haber `Vec` (4.3), `Option` (3.5) ni iteradores encadenados (4.5): `for` sobre `.chars()` o sobre una porción es lo permitido.
 - **El 2.P presentó, solo en su `BRIEF.md`, `split_whitespace()`, `lines()` y los escapes `\n`, `\t` y `\r`.** El bloque 3 puede usarlos en ejemplos; un lab que los necesite en una tarea los presenta en Conceptos.
-- **Bloque 3** vive en `labs/03-modeling-with-types/` (nombre propuesto). Su 3.1 puede abrir con la tupla de cuatro valores que el 1.P evitó y con «la tupla no tiene nombres» del 1.5: un `struct` les pone nombre. El 3.5 cierra la deuda del 21 del 1.P (`Option`).
+- **Los labs del bloque 3 viven en `labs/03-modeling-with-types/`.**
+- **El 3.1 enseñó `struct`, instancias, la forma corta, `..otra` y el *partial move*, *structs* de tupla, `#[derive(Debug, PartialEq)]`, `{:?}` y `{:#?}`, campos `pub` (sin explicar la visibilidad: 3.6) y `div_ceil`.** Todavía no hay `impl`: el 3.2 puede abrir convirtiendo `shipping_price(&parcel)` en `parcel.shipping_price()`. El 💼 anunció el *newtype* para el 3.P.
+- **El 3.2 enseñó `impl`, métodos con `&self`, `&mut self` y `self`, funciones asociadas, `Self`, `Self::f(…)`, campos privados (sin módulos: «lo que no es `pub` solo se usa dentro de su módulo, que por ahora es el archivo») y `const` en una biblioteca.** El starter usa `#![allow(unused_variables, dead_code)]`: con campos privados y una función privada sin usar, `dead_code` también avisa. Clippy pide `Default` para un `new()` sin parámetros; los labs dan a `new` al menos un parámetro hasta el bloque 5.
+- **El 3.3 enseñó `enum` con variantes sin datos, con campos y de tupla, `match` como expresión, patrones que extraen datos, `{ .. }` y `(..)`, `match self` y el aviso `unused variable` en un patrón.** Mostró `E0004` una vez (tarea 4) y dejó para el 3.4: `_`, `|` para juntar ramas («el 3.4 muestra cómo juntar las ramas que dan lo mismo»: `is_finished` es el ejemplo natural), guardas, `if let`, patrones anidados y el detalle de la exhaustividad. Su 💼 recomienda evitar `_ =>` sobre enums propios: el 3.4 debe mostrar ese costo.
+- **El 3.4 enseñó `|`, `_`, valores y rangos `a..=b` en patrones, patrones anidados en variantes, `match` sobre tuplas, guardas (y que no cuentan para la exhaustividad), `if let`, `matches!`, `unreachable pattern`, y a seguir la sugerencia de `cargo clippy`.** Presentó `&'static str` como «texto entre comillas guardado en el programa» y dejó el `'static` para el 5.3. No usó `@`, `let else` ni las cadenas `if let … && …`: `let else` es del 3.5.
+- **El 3.5 enseñó `Option<T>` (`Some`, `None`), `match`/`if let` sobre él, `let else`, `?` con `Option` (porque Clippy lo pide al ver un `let else` que devuelve `None`), `unwrap`, `unwrap_or`, `is_some`/`is_none` (solo en Conceptos) y `checked_add`/`sub`/`mul`/`div`.** Cerró la deuda del 21 del 1.P. El bloque 4 puede presentar `Result` diciendo que `?` «funciona igual». Su solución deja a propósito el aviso de Clippy `manual implementation of Iterator::find` (`for` que devuelve `Some(x)`), explicado en su 💼: las *closures* son del 4.5.
+- **El 3.6 enseñó `mod` en línea y en archivo (`src/x.rs`), rutas `crate::`, `super::` y relativas, `use`, privado por defecto (lo ven el módulo y sus hijos), `pub(crate)`, campos privados entre módulos, `pub use` para la entrada de la biblioteca, que `tests/` es otro *crate*, `{:02}` en `format!` y `cargo test --test <nombre>`.** Es el primer lab con varios archivos en `src/`: `tools/verify.py` no necesitó cambios. Mencionó `#[cfg(test)] mod tests` solo para anunciar el 6.2.
+- **El 3.P modela un solo producto** (sin `Vec`), con el *newtype* `Cents`, `Movement` como `enum`, `Stock` sin campos públicos, `Option` como campo, `i64` para la ganancia y «calcular en un `Option` con `?`, después cambiar». Su `BRIEF.md` deja para el bloque 4: varios productos (`Vec`/`HashMap`), el motivo del rechazo (`Result` con un `enum` de errores) y las devoluciones. El 4.P o un lab del bloque 4 puede retomar este inventario.
+- **Los labs del bloque 4 viven en `labs/04-errors-and-collections/` (nombre propuesto).** `unwrap` y `?` ya se vieron con `Option` (3.5): el 4.1 y el 4.2 los extienden a `Result` en vez de presentarlos de cero.
 - **Los labs del bloque 2 viven en `labs/02-ownership-and-borrowing/`.**
 - **El 1.5 dejó `cargo clippy` con un aviso (`needless_range_loop`)** en su solución, a propósito: el índice es el tema, y su 💼 lo explica. Los iteradores del 4.5 lo resuelven.
