@@ -1,0 +1,13 @@
+[package]
+name = "rust-lab-3-4-starter"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# The library is called "patterns" in starter/ and solution/, so the same
+# tests in tests/tasks.rs work in both.
+[lib]
+name = "patterns"
+path = "src/lib.rs"
+
+[dependencies]
